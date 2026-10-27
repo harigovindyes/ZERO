@@ -5,3 +5,4 @@ SpeechRecognition
 PyAudio
 httpx
 ollama
+psutil
