@@ -776,6 +776,7 @@ class ComposerBar(tk.Frame):
         super().__init__(master, bg=C["bg_deep"], **kw)
         self._on_send = on_send
         self._busy    = False
+        self._placeholder_text = "Message ZERO…  (Enter to send · Shift+Enter for newline)"
         self._build()
 
     def _build(self):
@@ -802,13 +803,21 @@ class ComposerBar(tk.Frame):
         self._text.pack(fill=tk.BOTH, expand=True)
         self._text.bind("<Return>",       self._on_return)
         self._text.bind("<Shift-Return>", self._on_shift_return)
-        self._text.focus_set()
+        self._text.bind("<KeyRelease>",   self._on_key_release)
+        self._text.bind("<KeyPress>",     self._on_key_press)
+        self._text.bind("<FocusIn>",      self._on_focus_in)
+        self._text.bind("<FocusOut>",     self._on_focus_out)
 
-        # Placeholder
-        self._placeholder = "Message ZERO…  (Enter to send · Shift+Enter for newline)"
-        self._show_placeholder()
-        self._text.bind("<FocusIn>",  self._on_focus_in)
-        self._text.bind("<FocusOut>", self._on_focus_out)
+        # Overlay placeholder label
+        self._placeholder_lbl = tk.Label(
+            self._text,
+            text=self._placeholder_text,
+            bg=C["bg_input"],
+            fg=C["text_dim"],
+            font=("Consolas", 10),
+            cursor="xterm",
+        )
+        self._placeholder_lbl.bind("<Button-1>", lambda e: self._text.focus_set())
 
         # Send button
         self._btn = tk.Button(
@@ -823,52 +832,92 @@ class ComposerBar(tk.Frame):
         )
         self._btn.pack(side=tk.LEFT)
 
-    def _show_placeholder(self):
-        self._text.insert("1.0", self._placeholder)
-        self._text.configure(fg=C["text_dim"])
-        self._has_placeholder = True
+        self._update_placeholder()
+        self._text.focus_set()
+
+    def _update_placeholder(self, event=None):
+        content = self._text.get("1.0", "end-1c")
+        if not content:
+            self._placeholder_lbl.place(x=8, y=6)
+        else:
+            self._placeholder_lbl.place_forget()
+
+    def _on_key_press(self, event=None):
+        if event and event.keysym in (
+            "Return", "BackSpace", "Delete", "Escape",
+            "Shift_L", "Shift_R", "Control_L", "Control_R", "Alt_L", "Alt_R",
+        ):
+            return
+        self._placeholder_lbl.place_forget()
+
+    def _on_key_release(self, event=None):
+        self._update_placeholder()
 
     def _on_focus_in(self, event=None):
-        if getattr(self, "_has_placeholder", False):
-            self._text.delete("1.0", tk.END)
-            self._text.configure(fg=C["text_hi"])
-            self._has_placeholder = False
+        self._update_placeholder()
 
     def _on_focus_out(self, event=None):
-        if not self._text.get("1.0", tk.END).strip():
-            self._show_placeholder()
+        self._update_placeholder()
 
     def _on_return(self, event):
-        """Enter sends (unless Shift is held)."""
+        """Enter sends (unless Shift is held or request in flight)."""
+        if self._busy:
+            return "break"
         self._send()
         return "break"  # prevent newline insertion
 
     def _on_shift_return(self, event):
-        """Shift+Enter inserts a newline."""
+        """Shift+Enter inserts a newline (unless busy)."""
+        if self._busy:
+            return "break"
         return None  # default behaviour
 
     def _send(self):
-        if getattr(self, "_has_placeholder", False):
+        if self._busy:
             return
         text = self._text.get("1.0", tk.END).strip()
         if not text:
             return
-        if self._busy:
-            return
-        # Clear BEFORE calling callback so the UI feels responsive
+        # Clear input and update placeholder
         self._text.delete("1.0", tk.END)
-        self._show_placeholder()
+        self._update_placeholder()
         self._on_send(text)
 
     def set_busy(self, busy: bool):
         self._busy = busy
         if busy:
-            self._btn.configure(state=tk.DISABLED, bg=C["bg_deep"],
-                                fg=C["text_dim"], text="…")
+            self._btn.configure(
+                state=tk.DISABLED,
+                bg=C["bg_deep"],
+                fg=C["text_dim"],
+                text="…",
+                cursor="arrow",
+            )
+            self._text.configure(state=tk.DISABLED, cursor="arrow")
         else:
-            self._btn.configure(state=tk.NORMAL, bg=C["cyan_glow"],
-                                fg=C["cyan"], text="▶")
+            self._text.configure(state=tk.NORMAL, cursor="xterm")
+            self._btn.configure(
+                state=tk.NORMAL,
+                bg=C["cyan_glow"],
+                fg=C["cyan"],
+                text="▶",
+                cursor="hand2",
+            )
             self._text.focus_set()
+            self._update_placeholder()
+
+    def get_text(self) -> str:
+        return self._text.get("1.0", tk.END).strip()
+
+    def set_text(self, text: str) -> None:
+        self._text.configure(state=tk.NORMAL)
+        self._text.delete("1.0", tk.END)
+        if text:
+            self._text.insert("1.0", text)
+        self._update_placeholder()
+
+    def clear(self) -> None:
+        self.set_text("")
 
 
 # ===========================================================================
@@ -939,7 +988,7 @@ class ZeroApp(tk.Tk):
         )
 
         # Initial health check (async)
-        self.after(1500, self._check_ollama_health)
+        self._health_after_id = self.after(1500, self._check_ollama_health)
 
     # ------------------------------------------------------------------
     # Layout construction
@@ -1085,6 +1134,15 @@ class ZeroApp(tk.Tk):
     # Message handling
     # ------------------------------------------------------------------
 
+    def _reset_to_idle(self, status_text: str = "Ready", status_color: str = C["text_dim"]) -> None:
+        """Central, idempotent cleanup mechanism to restore the UI to idle state."""
+        self._set_state(STATE_IDLE)
+        self._composer.set_busy(False)
+        self._statusbar.set(status_text, status_color)
+        self._subtitle_var.set("AI Desktop Assistant")
+        self._active_ai_msg = None
+        self._streaming = False
+
     def _on_user_send(self, text: str):
         """Called by ComposerBar when the user submits a message."""
         # Show user bubble immediately
@@ -1099,18 +1157,22 @@ class ZeroApp(tk.Tk):
         self._active_ai_msg = self._chat_pane.add_message("assistant", "")
         self._streaming = False
 
-        accepted = self._bridge.submit(
-            text,
-            on_status=self._on_agent_status,
-            on_token=self._on_agent_token,
-            on_complete=self._on_agent_complete,
-            on_error=self._on_agent_error,
-        )
-        if not accepted:
-            # Should not happen because composer is locked while busy
-            self._chat_pane.add_message("error", "Another request is still running.")
-            self._set_state(STATE_IDLE)
-            self._composer.set_busy(False)
+        try:
+            accepted = self._bridge.submit(
+                text,
+                on_status=self._on_agent_status,
+                on_token=self._on_agent_token,
+                on_complete=self._on_agent_complete,
+                on_error=self._on_agent_error,
+            )
+            if not accepted:
+                # In case another request is running, restore idle state
+                self._chat_pane.add_message("error", "Another request is still running.")
+                self._reset_to_idle()
+        except Exception as exc:
+            logger.exception("GUI: failed to submit request to agent bridge.")
+            self._chat_pane.add_message("error", f"Submission error: {exc}")
+            self._reset_to_idle(status_text="Error", status_color=C["error"])
 
     def _on_agent_status(self, msg: str):
         """Status messages from the agent pipeline."""
@@ -1127,7 +1189,6 @@ class ZeroApp(tk.Tk):
         if not self._streaming:
             self._streaming = True
             self._set_state(STATE_RESPONDING)
-            # Clear the "..." placeholder if it was set
             if self._active_ai_msg and not self._active_ai_msg.get_text():
                 pass  # already empty, just append
         if self._active_ai_msg:
@@ -1135,87 +1196,85 @@ class ZeroApp(tk.Tk):
 
     def _on_agent_complete(self, response):
         """Called when the agent finishes processing."""
-        from core.agent import AgentResponse
-        msg = response.message or ""
+        status_text = "Ready"
+        status_color = C["text_dim"]
+        try:
+            from core.agent import AgentResponse
+            msg = getattr(response, "message", None) or ""
 
-        # Handle special responses from the agent
-        if response.special == "help":
-            from commands import help_command
-            # Capture help output
-            import io
-            buf = io.StringIO()
-            sys_stdout = sys.stdout
-            sys.stdout = buf
-            try:
-                help_command()
-            finally:
-                sys.stdout = sys_stdout
-            msg = buf.getvalue() or "Type a command or ask me anything."
+            # Handle special responses from the agent
+            if getattr(response, "special", "") == "help":
+                from commands import help_command
+                import io
+                buf = io.StringIO()
+                sys_stdout = sys.stdout
+                sys.stdout = buf
+                try:
+                    help_command()
+                finally:
+                    sys.stdout = sys_stdout
+                msg = buf.getvalue() or "Type a command or ask me anything."
 
-        elif response.special == "about":
-            msg = f"ZERO v{VERSION} — AI Desktop Assistant\nOllama model: {config.get('ai.model', '')}"
+            elif getattr(response, "special", "") == "about":
+                msg = f"ZERO v{VERSION} — AI Desktop Assistant\nOllama model: {config.get('ai.model', '')}"
 
-        elif response.special == "confirm":
-            msg = (
-                f"{response.message}\n\n"
-                "[GUI safety confirmation]\n"
-                "Type 'yes' or 'no' in the chat to proceed or cancel."
-            )
+            elif getattr(response, "special", "") == "confirm":
+                msg = (
+                    f"{msg}\n\n"
+                    "[GUI safety confirmation]\n"
+                    "Type 'yes' or 'no' in the chat to proceed or cancel."
+                )
 
-        elif response.special == "clear":
-            self._chat_pane.clear()
-            self._active_ai_msg = None
-            self._set_state(STATE_IDLE)
-            self._composer.set_busy(False)
-            self._statusbar.set("Conversation cleared.", C["text_dim"])
-            self._subtitle_var.set("AI Desktop Assistant")
-            return
+            elif getattr(response, "special", "") == "clear":
+                self._chat_pane.clear()
+                status_text = "Conversation cleared."
+                return
 
-        elif response.special == "legacy":
-            # Execute through old executor; capture output
-            import io, sys as _sys
-            from executor import execute_command
-            buf = io.StringIO()
-            old_out = _sys.stdout
-            _sys.stdout = buf
-            try:
-                execute_command(response.data)
-            finally:
-                _sys.stdout = old_out
-            msg = buf.getvalue().strip() or response.message or ""
+            elif getattr(response, "special", "") == "legacy":
+                import io, sys as _sys
+                from executor import execute_command
+                buf = io.StringIO()
+                old_out = _sys.stdout
+                _sys.stdout = buf
+                try:
+                    execute_command(getattr(response, "data", None))
+                finally:
+                    _sys.stdout = old_out
+                msg = buf.getvalue().strip() or msg
 
-        # If streaming already showed the content, the response is already visible.
-        # Only set text if streaming did NOT produce content.
-        if self._active_ai_msg:
-            existing = self._active_ai_msg.get_text()
-            if not existing and msg:
-                self._active_ai_msg.set_text(msg)
-            elif msg and existing and msg.strip() != existing.strip():
-                # Non-streamed content differs from what was streamed (e.g. tool summary)
-                # — only overwrite if streaming produced nothing
-                pass
-        else:
-            # No placeholder; just add a new bubble
-            if msg:
-                self._chat_pane.add_message("assistant", msg)
-
-        self._set_state(STATE_IDLE)
-        self._composer.set_busy(False)
-        self._statusbar.set("Ready", C["text_dim"])
-        self._subtitle_var.set("AI Desktop Assistant")
-        self._active_ai_msg = None
-        self._streaming = False
+            # If streaming already showed the content, the response is already visible.
+            # Only set text if streaming did NOT produce content.
+            if self._active_ai_msg:
+                existing = self._active_ai_msg.get_text()
+                if not existing and msg:
+                    self._active_ai_msg.set_text(msg)
+                elif msg and existing and msg.strip() != existing.strip():
+                    pass
+            else:
+                if msg:
+                    self._chat_pane.add_message("assistant", msg)
+        except Exception as exc:
+            logger.exception("GUI: error while handling agent response.")
+            if self._active_ai_msg:
+                self._active_ai_msg.append(f"\n[Error rendering response: {exc}]")
+            else:
+                self._chat_pane.add_message("error", f"Rendering error: {exc}")
+            status_text = "Error"
+            status_color = C["error"]
+        finally:
+            self._reset_to_idle(status_text=status_text, status_color=status_color)
 
     def _on_agent_error(self, err: str):
         """Called when an unexpected error occurs in the agent thread."""
-        if self._active_ai_msg:
-            self._active_ai_msg.set_text(f"[Error] {err}")
-        else:
-            self._chat_pane.add_message("error", err)
-        self._set_state(STATE_IDLE)
-        self._composer.set_busy(False)
-        self._statusbar.set("Error", C["error"])
-        self._active_ai_msg = None
+        try:
+            if self._active_ai_msg:
+                self._active_ai_msg.set_text(f"[Error] {err}")
+            else:
+                self._chat_pane.add_message("error", err)
+        except Exception:
+            logger.exception("GUI: error displaying agent error.")
+        finally:
+            self._reset_to_idle(status_text="Error", status_color=C["error"])
 
     # ------------------------------------------------------------------
     # State management
@@ -1291,7 +1350,10 @@ class ZeroApp(tk.Tk):
                 ok, message = provider.check_health()
             except Exception as e:
                 ok, message = False, str(e)
-            self.after(0, lambda: self._on_health_result(ok, message))
+            try:
+                self.after(0, lambda: self._on_health_result(ok, message))
+            except Exception:
+                pass
 
         threading.Thread(target=_check, daemon=True, name="zero-health").start()
 
@@ -1359,6 +1421,12 @@ class ZeroApp(tk.Tk):
 
     def _on_close(self):
         logger.info("GUI: Application closing.")
+        if getattr(self, "_health_after_id", None):
+            try:
+                self.after_cancel(self._health_after_id)
+            except Exception:
+                pass
+            self._health_after_id = None
         try:
             self._core.stop()
         except Exception:

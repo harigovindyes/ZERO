@@ -1,10 +1,10 @@
-# ZERO Assistant v0.7.0
+# ZERO Assistant v0.7.1
 
 A Windows AI assistant with a futuristic JARVIS-aesthetic desktop GUI and a full terminal fallback.
 
 ## Features
 
-### Desktop GUI (v0.7.0 — new)
+### Desktop GUI (v0.7.1)
 - **JARVIS-aesthetic interface** — deep navy/black background, electric cyan accents, animated ZERO core
 - **Animated AI core** — reflects real application state (idle, thinking, responding, tool execution, offline)
 - **Streaming chat** — tokens appear progressively as the model generates; completed responses remain visible
@@ -133,16 +133,25 @@ python test_filetypes.py
 
 The GUI adds no measurable latency over the terminal — Ollama calls are identical.
 
+## v0.7.1 Changes
+
+- **FIX**: Resolved chat composer getting stuck after first message submission.
+- **FIX**: Replaced raw text placeholder with overlay label preventing message input collisions and persistent placeholder flags.
+- **FIX**: Eliminated worker-thread cross-thread blocking and `RuntimeError: main thread is not in main loop` exceptions on Windows Python 3.13.
+- **FIX**: Added task-ID tracking and thread-safe queue dispatching in `AgentBridge` preventing race conditions during rapid submissions.
+- **FIX**: Centralized UI state restoration into `_reset_to_idle()` with robust `finally` guarantees on all completion and error paths.
+- **NEW**: 10 comprehensive regression tests in `test_gui.py` verifying multi-message flows, keyboard/button recovery, exceptions, provider failures, duplicate submission blocking, and streaming restoration.
+
 ## v0.7.0 Changes
 
 - **NEW**: Desktop GUI (`gui_main.py`, `gui/app.py`)
 - **NEW**: `AgentBridge` — clean thread-safe adapter for GUI submissions
 - **NEW**: `SystemMonitor` — live system metrics via psutil
-- **NEW**: `test_gui.py` — 20 regression tests for the GUI
+- **NEW**: `test_gui.py` — regression test suite
 - **NEW**: `psutil` dependency for system monitoring
 - **UNCHANGED**: All terminal/CLI functionality, agent, Ollama, tools, safety, context, streaming
 
-## Known Limitations (v0.7.0)
+## Known Limitations (v0.7.1)
 
 - Voice input/output (Ctrl+V / TTS) is available in the agent but not surfaced in the GUI yet
 - System tray integration is not implemented

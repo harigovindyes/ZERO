@@ -150,7 +150,10 @@ class SystemMonitor:
                 # Deliver to subscribers on the Tk main thread
                 snapshot = dict(metrics)
                 for cb in list(self._callbacks):
-                    self._root.after(0, lambda c=cb, s=snapshot: c(s))
+                    try:
+                        self._root.after(0, lambda c=cb, s=snapshot: c(s))
+                    except Exception:
+                        pass
             except Exception:
                 pass  # never crash the monitor thread
             self._stop_event.wait(self._interval)
