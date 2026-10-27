@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO — Create</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="top-bar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <span class="top-bar-version" style="font-weight: 600;">ZERO v0.6.1</span>
+    </div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="sidebar-title">ZERO</div>
+                <div class="sidebar-version">v0.6.1</div>
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+        </div>
+        <nav class="sidebar-nav"></nav>
+    </aside>
+    <main class="main-content">
+        <h1>Create</h1>
+
+        <h2>Description</h2>
+        <p>Creates a new file or folder on the Desktop.</p>
+
+        <h2>Syntax</h2>
+        <div class="command-block">
+            <div class="syntax">create file <name>
+            </div>
+            <div class="syntax">create folder <name>
+            </div>
+        </div>
+
+        <h2>Examples</h2>
+        <div class="command-block">
+            <div class="example">✓ create file notes.txt</div>
+            <div class="example">✓ create folder Games</div>
+        </div>
+
+        <h2>Supported Inputs</h2>
+        <ul>
+            <li>File name with extension</li>
+            <li>Folder name</li>
+            <li>Quoted names with spaces (<code>"my folder"</code>)</li>
+        </ul>
+
+        <h2>Notes</h2>
+        <div class="note">
+            <div class="note-title">📂 Location</div>
+            <p>Files and folders are created on your Desktop.</p>
+        </div>
+        <div class="note">
+            <div class="note-title">⚠️ Overwrite Protection</div>
+            <p>If a file or folder with the same name already exists, ZERO will not overwrite it and will report a
+                conflict.</p>
+        </div>
+
+        <h2>Related Commands</h2>
+        <ul>
+            <li><a href="open.html">Open</a></li>
+            <li><a href="rename.html">Rename</a></li>
+            <li><a href="delete.html">Delete</a></li>
+        </ul>
+    </main>
+    <script src="../script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO — Desktop Assistant Documentation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Top Bar (mobile) -->
+    <div class="top-bar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <span class="top-bar-version" style="font-weight: 600;">ZERO v0.6.1</span>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="sidebar-title">ZERO</div>
+                <div class="sidebar-version">v0.6.1</div>
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+        </div>
+        <nav class="sidebar-nav"></nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="hero">
+            <div class="version-badge">v0.6.1</div>
+            <h1>ZERO</h1>
+            <p>ZERO is a natural-language desktop assistant that lets you manage Windows applications, files and folders
+                using simple commands.</p>
+        </div>
+
+        <h2>Features</h2>
+        <div class="card-grid">
+            <div class="card">
+                <a href="pages/open.html">
+                    <div class="card-icon">📂</div>
+                    <h3>File Management</h3>
+                    <p>Open, create, rename, copy, move, and delete files and folders with natural commands.</p>
+                </a>
+            </div>
+            <div class="card">
+                <a href="pages/find.html">
+                    <div class="card-icon">🔍</div>
+                    <h3>Find</h3>
+                    <p>Search for files, folders, and applications by name. Results shown in relevance order — nothing is opened.</p>
+                </a>
+            </div>
+            <div class="card">
+                <a href="pages/open.html">
+                    <div class="card-icon">🚀</div>
+                    <h3>Applications</h3>
+                    <p>Launch installed applications and UWP apps by name. ZERO searches your system automatically.</p>
+                </a>
+            </div>
+            <div class="card">
+                <a href="pages/ai-features.html">
+                    <div class="card-icon">🧠</div>
+                    <h3>AI & Assistant Features</h3>
+                    <p>Learn about LLM configuration, Natural Language, Voice, Vision, Memory, and Privacy.</p>
+                </a>
+            </div>
+            <div class="card">
+                <a href="pages/shortcuts.html">
+                    <div class="card-icon">⌨️</div>
+                    <h3>Keyboard Shortcuts</h3>
+                    <p>Global hotkeys for quick access. Summon ZERO from anywhere with a single key combination.</p>
+                </a>
+            </div>
+            <div class="card">
+                <a href="pages/release-notes.html">
+                    <div class="card-icon">📜</div>
+                    <h3>Release Notes</h3>
+                    <p>Track changes, new features, and improvements across all ZERO versions.</p>
+                </a>
+            </div>
+        </div>
+
+        <h2>Quick Start</h2>
+        <p>ZERO understands natural-language commands. Here are a few examples to get you started:</p>
+
+        <div class="command-block">
+            <h3>Finding Files and Apps</h3>
+            <div class="syntax">find report</div>
+            <div class="syntax">find folder 99</div>
+            <div class="syntax">find file report</div>
+            <div class="syntax">find app chrome</div>
+            <div class="syntax">find photo sunset</div>
+            <div class="syntax">find pdf assignment</div>
+            <div class="syntax">find chrome</div>
+        </div>
+
+        <div class="command-block">
+            <h3>Opening Files and Apps</h3>
+            <div class="syntax">open notes.txt</div>
+            <div class="syntax">open folder Documents</div>
+            <div class="syntax">open Calculator</div>
+        </div>
+
+        <div class="command-block">
+            <h3>Managing Files</h3>
+            <div class="syntax">create file notes.txt</div>
+            <div class="syntax">rename report.docx to final_report.docx</div>
+            <div class="syntax">copy notes.txt to Documents</div>
+            <div class="syntax">move report.pdf to Downloads</div>
+            <div class="syntax">delete notes.txt</div>
+        </div>
+
+        <div class="command-block">
+            <h3>System Commands</h3>
+            <div class="syntax">refresh</div>
+            <div class="syntax">help</div>
+            <div class="syntax">about</div>
+            <div class="syntax">clear</div>
+            <div class="syntax">exit</div>
+        </div>
+
+        <div class="note">
+            <div class="note-title">💡 Tip</div>
+            <p>Type <code>help</code> in ZERO to open this documentation in your browser.</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

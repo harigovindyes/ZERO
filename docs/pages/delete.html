@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO — Delete</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="top-bar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <span class="top-bar-version" style="font-weight: 600;">ZERO v0.6.1</span>
+    </div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="sidebar-title">ZERO</div>
+                <div class="sidebar-version">v0.6.1</div>
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+        </div>
+        <nav class="sidebar-nav"></nav>
+    </aside>
+    <main class="main-content">
+        <h1>Delete</h1>
+
+        <h2>Description</h2>
+        <p>Deletes a file or folder. Supports moving to the Windows Recycle Bin (recommended) or permanent deletion with
+            a warning prompt.</p>
+
+        <h2>Syntax</h2>
+        <div class="command-block">
+            <div class="syntax">delete <file>
+            </div>
+            <div class="syntax">delete folder <name>
+            </div>
+        </div>
+
+        <h2>Examples</h2>
+        <div class="command-block">
+            <div class="example">✓ delete notes.txt</div>
+            <div class="example">✓ delete folder Games</div>
+        </div>
+
+        <h2>Options</h2>
+        <ul>
+            <li><strong>1 — Move to Recycle Bin</strong> (Recommended) — Sends the item to the Windows Recycle Bin.</li>
+            <li><strong>2 — Permanently Delete</strong> — Permanently removes the item. Requires confirmation.</li>
+            <li><strong>3 — Cancel</strong> — Aborts the operation.</li>
+        </ul>
+
+        <h2>Supported Inputs</h2>
+        <ul>
+            <li>File name with extension</li>
+            <li>Folder name</li>
+            <li><code>folder</code> keyword to target folders explicitly</li>
+            <li>Number — select from delete options or multiple source matches</li>
+            <li><code>show more</code> — paginate through results</li>
+            <li><code>cancel</code> — abort the operation</li>
+            <li><code>y</code>/<code>yes</code> — confirm permanent deletion</li>
+        </ul>
+
+        <h2>Notes</h2>
+        <div class="note">
+            <div class="note-title">🗑️ Recycle Bin</div>
+            <p>Option 1 uses the native Windows SHFileOperationW API to move items to the Recycle Bin. Items can be
+                restored from the Recycle Bin.</p>
+        </div>
+        <div class="note">
+            <div class="note-title">⚠️ Permanent Delete Warning</div>
+            <p>Option 2 displays a warning: <code>"This action cannot be undone."</code> and requires typing
+                <code>y</code> or <code>yes</code> to proceed.</p>
+        </div>
+        <div class="note">
+            <div class="note-title">🔄 Cache Update</div>
+            <p>After a successful deletion, ZERO updates the search index so the deleted item no longer appears in
+                search results.</p>
+        </div>
+
+        <h2>Related Commands</h2>
+        <ul>
+            <li><a href="open.html">Open</a></li>
+            <li><a href="create.html">Create</a></li>
+            <li><a href="move.html">Move</a></li>
+        </ul>
+    </main>
+    <script src="../script.js"></script>
+</body>
+
+</html>

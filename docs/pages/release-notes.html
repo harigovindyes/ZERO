@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO — Release Notes</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="top-bar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <span class="top-bar-version" style="font-weight: 600;">ZERO v0.6.1</span>
+    </div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="sidebar-title">ZERO</div>
+                <div class="sidebar-version">v0.6.1</div>
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+        </div>
+        <nav class="sidebar-nav"></nav>
+    </aside>
+    <main class="main-content">
+        <h1>Release Notes</h1>
+
+        <div class="release">
+            <div class="release-header">
+                <span class="release-version">v0.6.1</span>
+            </div>
+            <ul>
+                <li>New <code>info</code> command — Search for files, folders, and applications and display detailed metadata.</li>
+                <li>Displays size, location, created/modified dates, and file attributes.</li>
+                <li>Automatically calculates total items and size for folders.</li>
+            </ul>
+        </div>
+
+        <div class="release">
+            <div class="release-header">
+                <span class="release-version">v0.6.1</span>
+            </div>
+            <ul>
+                <li>New <code>find</code> command — Phase 1: Find Command.</li>
+                <li>Search for files, folders, and applications without opening them.</li>
+                <li>Added built-in <code>find</code> filters: <code>folder</code>, <code>file</code>, and <code>app</code>.</li>
+                <li>Supports all file-type keywords: <code>photo, video, music, pdf, document, spreadsheet, presentation, archive, code</code>.</li>
+                <li>Results displayed in relevance order with name, type icon, and location.</li>
+                <li>Paging support via <code>show more</code> when many results are found.</li>
+                <li>Reuses the existing Smart Search engine — no duplicate logic.</li>
+                <li>Improved Smart Search ranking — exact and starts-with matches now always appear above
+                    weak path-based and noisy/generated filename matches (timestamps, GUIDs, cache files).</li>
+            </ul>
+        </div>
+
+        <div class="release">
+            <div class="release-header">
+                <span class="release-version">v0.5.1</span>
+            </div>
+            <ul>
+                <li>File-Type Aware Commands.</li>
+                <li>Added support for file-type keywords in the <code>open</code> command (e.g., <code>open photo test</code>).</li>
+                <li>Supported types: photo, video, music, pdf, document, spreadsheet, presentation, archive, code.</li>
+            </ul>
+        </div>
+
+
+        <div class="release">
+            <div class="release-header">
+                <span class="release-version">v0.5.0b</span>
+            </div>
+            <ul>
+                <li>Phase 2: Smart Auto-Selection.</li>
+                <li>Automatically executes the best match when one is clearly the highest-ranked result.</li>
+                <li>Reduces manual interactive selection prompts for unambiguous queries.</li>
+            </ul>
+        </div>
+
+        <div class="release">
+            <div class="release-header">
+                <span class="release-version">v0.5.0a</span>
+            </div>
+            <ul>
+                <li>Phase 1: Smart Search.</li>
+                <li>Introduced relevance scoring for search results.</li>
+            </ul>
+        </div>
+
+        <div class="release">
+            <div class="release-header">
+                <span class="release-version">v0.4.5</span>
+            </div>
+            <ul>
+                <li>HTML Help System — Replaced terminal help output with a documentation website.</li>
+                <li>New <code>docs/</code> directory with full command documentation.</li>
+                <li>In-browser search for documentation pages.</li>
+                <li>Responsive dark-theme design with sidebar navigation.</li>
+                <li>The <code>help</code> command now opens the documentation in your default browser.</li>
+            </ul>
+        </div>
+
+        <div class="release">
+            <div class="release-header">
+                <span class="release-version">v0.4.4a</span>
+            </div>
+            <ul>
+                <li>Windows Delete Improvements — Simplified error handling.</li>
+                <li>ZERO now lets Windows decide if an item can be deleted.</li>
+                <li>Friendly messages instead of Python exceptions.</li>
+                <li>Complete tracebacks logged for debugging.</li>
+            </ul>
+        </div>
+
+        <div class="release">
+            <div class="release-header">
+                <span class="release-version">v0.4.4</span>
+            </div>
+            <ul>
+                <li>New <code>delete</code> command.</li>
+                <li>Recycle Bin option (default) via native Windows API.</li>
+                <li>Permanent delete option with warning confirmation.</li>
+                <li>Source resolution with multiple match support.</li>
+                <li>Search cache updates after deletion.</li>
+                <li>Comprehensive logging.</li>
+            </ul>
+        </div>
+
+        <div class="release">
+            <div class="release-header">
+                <span class="release-version">v0.4.3</span>
+            </div>
+            <ul>
+                <li>New <code>move</code> command.</li>
+                <li>Unified destination resolution with system folder support.</li>
+                <li>Conflict resolution (Replace / Rename / Cancel).</li>
+                <li>Search cache updates after move.</li>
+            </ul>
+        </div>
+
+        <div class="release">
+            <div class="release-header">
+                <span class="release-version">v0.4.2</span>
+            </div>
+            <ul>
+                <li>New <code>copy</code> command.</li>
+                <li>Destination resolution for system and user folders.</li>
+                <li>Conflict detection with Replace / Rename / Cancel options.</li>
+            </ul>
+        </div>
+
+        <div class="release">
+            <div class="release-header">
+                <span class="release-version">v0.4.1</span>
+            </div>
+            <ul>
+                <li>New <code>rename</code> command.</li>
+                <li>File and folder rename support.</li>
+                <li>Interactive selection for multiple matches.</li>
+            </ul>
+        </div>
+
+        <div class="release">
+            <div class="release-header">
+                <span class="release-version">v0.4.0</span>
+            </div>
+            <ul>
+                <li>New <code>create</code> command for files and folders.</li>
+                <li>File and folder creation on the Desktop.</li>
+                <li>Overwrite protection.</li>
+            </ul>
+        </div>
+    </main>
+    <script src="../script.js"></script>
+</body>
+
+</html>

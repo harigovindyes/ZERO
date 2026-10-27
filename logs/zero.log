@@ -1,0 +1,1135 @@
+2026-09-29 07:06:02,138 - INFO - Agent: tool=info status=execution_error time=?ms
+2026-09-29 07:06:02,152 - INFO - Agent: parsed intent=process_top, entities={}
+2026-09-29 07:06:02,772 - INFO - Agent: tool=process_top status=success time=618.7ms
+2026-09-29 07:06:02,776 - INFO - Agent: parsed intent=find, entities={'target': 'my physics notes.'}
+2026-09-29 07:06:02,779 - INFO - Searching for application: 'physics notes'
+2026-09-29 07:06:02,788 - INFO - Search engine: searching for 'physics notes' (filter=any)
+2026-09-29 07:06:03,061 - INFO - Search complete. Found 0 match(es) for 'physics notes'.
+2026-09-29 07:06:03,061 - INFO - Agent: tool=find status=not_found time=283.0ms
+2026-09-29 07:06:03,061 - INFO - Agent: parsed intent=find_newest_info, entities={'target': 'my physics notes'}
+2026-09-29 07:06:03,062 - INFO - Search engine: searching for 'physics notes' (filter=file)
+2026-09-29 07:06:03,346 - INFO - Search complete. Found 0 match(es) for 'physics notes'.
+2026-09-29 07:06:03,346 - INFO - Agent: tool=find_newest status=not_found time=284.6ms
+2026-09-29 07:06:03,346 - INFO - Agent: parsed intent=find_newest_open, entities={'target': 'my physics notes'}
+2026-09-29 07:06:03,348 - INFO - Search engine: searching for 'physics notes' (filter=file)
+2026-09-29 07:06:03,586 - INFO - Search complete. Found 0 match(es) for 'physics notes'.
+2026-09-29 07:06:03,586 - INFO - Agent: tool=find_newest status=not_found time=239.7ms
+2026-09-29 07:06:03,588 - INFO - Agent: parsed intent=unknown, entities={'raw': 'Remember that I prefer Python.'}
+2026-09-29 07:06:03,592 - INFO - LLM: No heuristic matched, sending all 34 tools (may be slow).
+2026-09-29 07:06:03,592 - INFO - LLM: Generating response for ambiguous intent...
+2026-09-29 07:06:03,592 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-12 18:22:59,153 - INFO - ========================================
+2026-10-12 18:22:59,153 - INFO - ZERO Assistant v0.6.1 Started
+2026-10-12 18:22:59,154 - INFO - ========================================
+2026-10-12 18:22:59,202 - INFO - Starting application index build...
+2026-10-12 18:23:00,859 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-12 18:23:03,086 - WARNING - Ollama health check failed: Cannot reach the Ollama service at http://127.0.0.1:11434 (ConnectTimeout). Start it with: ollama serve
+2026-10-12 18:23:08,760 - INFO - Application index built successfully. Found 798 unique application names.
+2026-10-12 18:23:12,864 - INFO - User entered command: 'ollama server'
+2026-10-12 18:23:12,869 - INFO - Agent: parsed intent=unknown, entities={'raw': 'ollama server'}
+2026-10-12 18:23:12,869 - INFO - LLM: No heuristic matched, sending all 34 tools (may be slow).
+2026-10-12 18:23:12,870 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-12 18:23:12,898 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-12 18:23:14,999 - ERROR - Unexpected ConnectTimeout in OllamaProvider during ollama_request: timed out
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectTimeout: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\providers\ollama_provider.py", line 241, in generate_response
+    resp = self.client.chat(
+        model=self.model,
+    ...<2 lines>...
+        keep_alive=self.keep_alive,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\ollama\_client.py", line 387, in chat
+    return self._request(
+           ~~~~~~~~~~~~~^
+      ChatResponse,
+      ^^^^^^^^^^^^^
+    ...<14 lines>...
+      stream=stream,
+      ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\ollama\_client.py", line 199, in _request
+    return cls(**self._request_raw(*args, **kwargs).json())
+                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\ollama\_client.py", line 139, in _request_raw
+    r = self._client.request(*args, **kwargs)
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectTimeout: timed out
+Context: model=qwen2.5:1.5b
+
+2026-10-12 18:23:36,172 - INFO - User entered command: 'hello'
+2026-10-12 18:23:36,173 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-12 18:23:36,173 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-12 18:23:36,173 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-12 18:23:45,783 - INFO - Ollama: streamed 9 chunks (34 chars).
+2026-10-12 18:23:52,729 - INFO - User entered command: 'exit'
+2026-10-12 18:23:52,731 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-12 18:23:52,832 - INFO - ZERO Assistant v0.6.1 Shutting Down
+2026-10-12 18:23:52,832 - INFO - ========================================
+2026-10-12 18:24:25,590 - INFO - ========================================
+2026-10-12 18:24:25,591 - INFO - ZERO Assistant v0.6.1 Started
+2026-10-12 18:24:25,591 - INFO - ========================================
+2026-10-12 18:24:25,638 - INFO - Starting application index build...
+2026-10-12 18:24:26,777 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-12 18:24:27,043 - INFO - Ollama health check passed.
+2026-10-12 18:24:27,097 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-12 18:24:32,500 - INFO - User entered command: 'hello'
+2026-10-12 18:24:32,505 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-12 18:24:32,506 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-12 18:24:32,506 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-12 18:24:34,861 - INFO - Ollama: streamed 9 chunks (32 chars).
+2026-10-12 18:24:35,206 - INFO - Application index built successfully. Found 798 unique application names.
+2026-10-12 18:24:40,097 - INFO - User entered command: '??'
+2026-10-12 18:24:40,099 - INFO - Agent: parsed intent=unknown, entities={'raw': '??'}
+2026-10-12 18:24:40,100 - INFO - LLM: No heuristic matched, sending all 34 tools (may be slow).
+2026-10-12 18:24:40,100 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-12 18:24:40,101 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-12 18:25:30,307 - INFO - User entered command: 'hello'
+2026-10-12 18:25:30,309 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-12 18:25:30,309 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-12 18:25:30,309 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-12 18:25:32,999 - INFO - Ollama: streamed 9 chunks (34 chars).
+2026-10-12 19:11:27,887 - INFO - ========================================
+2026-10-12 19:11:27,888 - INFO - ZERO Assistant v0.6.1 Started
+2026-10-12 19:11:27,888 - INFO - ========================================
+2026-10-12 19:11:27,923 - INFO - Starting application index build...
+2026-10-12 19:11:29,074 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-12 19:11:29,318 - INFO - Ollama health check passed.
+2026-10-12 19:11:32,139 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-12 19:11:32,316 - INFO - User entered command: 'hi'
+2026-10-12 19:11:32,321 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hi'}
+2026-10-12 19:11:32,322 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-12 19:11:32,323 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-12 19:11:35,103 - INFO - Ollama: streamed 9 chunks (32 chars).
+2026-10-12 19:11:37,946 - INFO - Application index built successfully. Found 798 unique application names.
+2026-10-12 19:14:27,369 - INFO - User entered command: 'how are you'
+2026-10-12 19:14:27,371 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you'}
+2026-10-12 19:14:27,371 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-12 19:14:27,372 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-12 19:14:30,799 - INFO - Ollama: streamed 26 chunks (103 chars).
+2026-10-12 19:57:38,106 - INFO - Agent: parsed intent=empty, entities={}
+2026-10-27 18:23:55,938 - INFO - ========================================
+2026-10-27 18:23:55,939 - INFO - ZERO Assistant v0.6.1 Started
+2026-10-27 18:23:55,939 - INFO - ========================================
+2026-10-27 18:23:55,955 - INFO - Starting application index build...
+2026-10-27 18:23:57,440 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:23:59,631 - WARNING - Ollama health check failed: Cannot reach the Ollama service at http://127.0.0.1:11434 (ConnectTimeout). Start it with: ollama serve
+2026-10-27 18:24:03,745 - INFO - Application index built successfully. Found 775 unique application names.
+2026-10-27 18:24:08,637 - INFO - User entered command: 'ollama serve'
+2026-10-27 18:24:08,642 - INFO - Agent: parsed intent=unknown, entities={'raw': 'ollama serve'}
+2026-10-27 18:24:08,643 - INFO - LLM: No heuristic matched, sending all 34 tools (may be slow).
+2026-10-27 18:24:08,643 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:24:08,645 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:24:10,752 - ERROR - Unexpected ConnectTimeout in OllamaProvider during ollama_request: timed out
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectTimeout: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\providers\ollama_provider.py", line 241, in generate_response
+    resp = self.client.chat(
+        model=self.model,
+    ...<2 lines>...
+        keep_alive=self.keep_alive,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\ollama\_client.py", line 387, in chat
+    return self._request(
+           ~~~~~~~~~~~~~^
+      ChatResponse,
+      ^^^^^^^^^^^^^
+    ...<14 lines>...
+      stream=stream,
+      ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\ollama\_client.py", line 199, in _request
+    return cls(**self._request_raw(*args, **kwargs).json())
+                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\ollama\_client.py", line 139, in _request_raw
+    r = self._client.request(*args, **kwargs)
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectTimeout: timed out
+Context: model=qwen2.5:1.5b
+
+2026-10-27 18:25:52,739 - INFO - User entered command: 'exit'
+2026-10-27 18:25:52,741 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 18:25:52,842 - INFO - ZERO Assistant v0.6.1 Shutting Down
+2026-10-27 18:25:52,842 - INFO - ========================================
+2026-10-27 18:26:24,810 - INFO - Search engine: searching for 'sunset' (filter=file)
+2026-10-27 18:26:24,932 - INFO - Search complete. Found 3 match(es) for 'sunset'.
+2026-10-27 18:26:25,801 - INFO - Search engine: searching for 'test_query' (filter=any)
+2026-10-27 18:26:25,965 - INFO - Search complete. Found 11 match(es) for 'test_query'.
+2026-10-27 18:26:28,568 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 18:26:28,577 - INFO - Agent: parsed intent=unknown, entities={'raw': 'do something weird that is not defined'}
+2026-10-27 18:26:28,577 - INFO - LLM: provider ready: DummyLLMProvider (cached for reuse).
+2026-10-27 18:26:28,578 - INFO - LLM: No heuristic matched, sending all 0 tools (may be slow).
+2026-10-27 18:26:28,578 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:26:29,168 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:26:29,554 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:26:29,555 - ERROR - Model 'qwen2.5:1.5b' is not installed. Run:  ollama pull qwen2.5:1.5b
+2026-10-27 18:26:29,788 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:26:29,809 - ERROR - Unexpected ConnectError in OllamaProvider during ollama_request: Connection refused
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\providers\ollama_provider.py", line 241, in generate_response
+    resp = self.client.chat(
+        model=self.model,
+    ...<2 lines>...
+        keep_alive=self.keep_alive,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+httpx.ConnectError: Connection refused
+Context: model=qwen2.5:1.5b host=http://127.0.0.1:11434
+
+2026-10-27 18:26:58,984 - INFO - ========================================
+2026-10-27 18:26:58,984 - INFO - ZERO Assistant v0.6.1 Started
+2026-10-27 18:26:58,984 - INFO - ========================================
+2026-10-27 18:26:59,005 - INFO - Starting application index build...
+2026-10-27 18:27:00,012 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:27:00,214 - INFO - Ollama health check passed.
+2026-10-27 18:27:03,399 - INFO - User entered command: 'hello'
+2026-10-27 18:27:03,408 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:27:03,409 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:27:03,409 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:27:03,472 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:27:05,842 - INFO - Ollama: streamed 9 chunks (34 chars).
+2026-10-27 18:27:09,714 - INFO - Application index built successfully. Found 775 unique application names.
+2026-10-27 18:27:17,437 - INFO - User entered command: 'how can u help me'
+2026-10-27 18:27:17,438 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how can u help me'}
+2026-10-27 18:27:17,438 - INFO - LLM: No heuristic matched, sending all 34 tools (may be slow).
+2026-10-27 18:27:17,438 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:27:17,438 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:27:54,966 - INFO - User entered command: 'list all of the things u can do'
+2026-10-27 18:27:54,967 - INFO - Agent: parsed intent=unknown, entities={'raw': 'list all of the things u can do'}
+2026-10-27 18:27:54,967 - INFO - LLM: No heuristic matched, sending all 34 tools (may be slow).
+2026-10-27 18:27:54,967 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:27:54,967 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:29:43,497 - INFO - User entered command: 'mute my system audio'
+2026-10-27 18:29:43,498 - INFO - Agent: parsed intent=unknown, entities={'raw': 'mute my system audio'}
+2026-10-27 18:29:43,499 - INFO - LLM: Heuristic filtered from 34 down to 4 tools.
+2026-10-27 18:29:43,499 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:29:43,499 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:29:53,533 - INFO - Ollama: Selected tool 'volume_mute' with args {'target': 'all'}
+2026-10-27 18:29:54,783 - INFO - Ollama: Tool 'volume_mute' result length=4
+2026-10-27 18:29:54,783 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 2/4)
+2026-10-27 18:30:39,007 - INFO - User entered command: 'nope still unmuted'
+2026-10-27 18:30:39,008 - INFO - Agent: parsed intent=unknown, entities={'raw': 'nope still unmuted'}
+2026-10-27 18:30:39,008 - INFO - LLM: Heuristic filtered from 34 down to 2 tools.
+2026-10-27 18:30:39,009 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:30:39,009 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:30:53,796 - INFO - User entered command: 'ok'
+2026-10-27 18:30:53,797 - INFO - Agent: parsed intent=unknown, entities={'raw': 'ok'}
+2026-10-27 18:30:53,797 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:30:53,797 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:31:01,776 - INFO - Ollama: streamed 11 chunks (49 chars).
+2026-10-27 18:31:13,934 - INFO - User entered command: 'wht happened'
+2026-10-27 18:31:13,935 - INFO - Agent: parsed intent=unknown, entities={'raw': 'wht happened'}
+2026-10-27 18:31:13,935 - INFO - LLM: No heuristic matched, sending all 34 tools (may be slow).
+2026-10-27 18:31:13,935 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:31:13,935 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:33:51,078 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:33:51,082 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:33:51,649 - INFO - LLM: Heuristic filtered from 34 down to 1 tools.
+2026-10-27 18:33:51,650 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:33:51,650 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:33:55,908 - INFO - Ollama: Selected tool 'find' with args {'query': 'physics notes', 'target_type': 'file'}
+2026-10-27 18:33:55,922 - INFO - Search engine: searching for 'physics notes' (filter=file)
+2026-10-27 18:33:56,185 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 18:33:56,185 - INFO - Ollama: Tool 'find' result length=177
+2026-10-27 18:33:56,185 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 2/4)
+2026-10-27 18:33:59,255 - INFO - LLM: Heuristic filtered from 34 down to 1 tools.
+2026-10-27 18:33:59,255 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:33:59,255 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:34:02,877 - INFO - Ollama: Selected tool 'find' with args {'query': 'physics notes', 'target_type': 'folder'}
+2026-10-27 18:34:02,878 - INFO - Search engine: searching for 'physics notes' (filter=folder)
+2026-10-27 18:34:02,985 - INFO - Search complete. Found 0 match(es) for 'physics notes'.
+2026-10-27 18:34:02,985 - INFO - Ollama: Tool 'find' result length=49
+2026-10-27 18:34:02,985 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 2/4)
+2026-10-27 18:34:24,095 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:34:24,121 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:34:25,125 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:34:25,131 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:34:25,132 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:34:25,133 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:34:26,668 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:34:26,668 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:34:26,668 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:34:26,668 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:34:28,375 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you?'}
+2026-10-27 18:34:28,376 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:34:28,376 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:34:28,376 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:34:30,867 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you?'}
+2026-10-27 18:34:30,867 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:34:30,867 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:34:30,867 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:34:33,569 - INFO - Agent: parsed intent=info, entities={'target': 'the capital of france?'}
+2026-10-27 18:34:33,608 - INFO - Searching for application: 'capital of france'
+2026-10-27 18:34:33,609 - INFO - Search engine: searching for 'capital of france' (filter=any)
+2026-10-27 18:34:33,784 - INFO - Search complete. Found 0 match(es) for 'capital of france'.
+2026-10-27 18:34:33,784 - INFO - info: no results for 'capital of france'
+2026-10-27 18:34:33,784 - INFO - Agent: tool=info status=success time=213.0ms
+2026-10-27 18:34:33,784 - INFO - Agent: parsed intent=info, entities={'target': 'the capital of france?'}
+2026-10-27 18:34:33,784 - INFO - Searching for application: 'capital of france'
+2026-10-27 18:34:33,785 - INFO - Search engine: searching for 'capital of france' (filter=any)
+2026-10-27 18:34:33,868 - INFO - Search complete. Found 0 match(es) for 'capital of france'.
+2026-10-27 18:34:33,868 - INFO - info: no results for 'capital of france'
+2026-10-27 18:34:33,869 - INFO - Agent: tool=info status=success time=84.3ms
+2026-10-27 18:34:33,869 - INFO - Agent: parsed intent=find, entities={'target': 'my physics notes'}
+2026-10-27 18:34:33,869 - INFO - Searching for application: 'physics notes'
+2026-10-27 18:34:33,869 - INFO - Search engine: searching for 'physics notes' (filter=any)
+2026-10-27 18:34:33,952 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 18:34:33,953 - INFO - Agent: tool=find status=success time=83.9ms
+2026-10-27 18:34:33,953 - INFO - Agent: parsed intent=find, entities={'target': 'my physics notes'}
+2026-10-27 18:34:33,953 - INFO - Searching for application: 'physics notes'
+2026-10-27 18:34:33,953 - INFO - Search engine: searching for 'physics notes' (filter=any)
+2026-10-27 18:34:34,034 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 18:34:34,034 - INFO - Agent: tool=find status=success time=81.0ms
+2026-10-27 18:34:34,034 - INFO - Agent: parsed intent=system_info, entities={'metric': 'cpu'}
+2026-10-27 18:34:36,824 - INFO - Agent: tool=system_info status=success time=2790.6ms
+2026-10-27 18:34:36,825 - INFO - Agent: parsed intent=system_info, entities={'metric': 'cpu'}
+2026-10-27 18:34:39,140 - INFO - Agent: tool=system_info status=success time=2315.3ms
+2026-10-27 18:36:54,327 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:36:54,339 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:36:55,343 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:36:55,347 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:36:55,347 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:36:55,348 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:36:56,624 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you?'}
+2026-10-27 18:36:56,624 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:36:56,624 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:36:56,625 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/4)
+2026-10-27 18:37:27,942 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:37:27,956 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:37:28,960 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:37:28,963 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:37:28,963 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:37:30,255 - INFO - Ollama: streamed 9 chunks (34 chars).
+2026-10-27 18:37:30,256 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you?'}
+2026-10-27 18:37:30,256 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:37:30,256 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:37:31,605 - INFO - Ollama: streamed 25 chunks (98 chars).
+2026-10-27 18:37:50,728 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:37:50,749 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:37:51,753 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:37:51,755 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:37:51,755 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:37:52,297 - INFO - Ollama: streamed 9 chunks (34 chars).
+2026-10-27 18:37:52,298 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you?'}
+2026-10-27 18:37:52,298 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:37:52,298 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:37:54,480 - INFO - Ollama: streamed 21 chunks (80 chars).
+2026-10-27 18:37:54,480 - INFO - Agent: parsed intent=find, entities={'target': 'my physics notes'}
+2026-10-27 18:37:54,487 - INFO - Searching for application: 'physics notes'
+2026-10-27 18:37:54,488 - INFO - Search engine: searching for 'physics notes' (filter=any)
+2026-10-27 18:37:54,685 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 18:37:54,685 - INFO - Agent: tool=find status=success time=204.9ms
+2026-10-27 18:44:30,267 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:44:30,434 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:44:30,434 - ERROR - Model 'qwen2.5:1.5b' is not installed. Run:  ollama pull qwen2.5:1.5b
+2026-10-27 18:44:30,602 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:44:30,606 - ERROR - Unexpected ConnectError in OllamaProvider during ollama_request: Connection refused
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\providers\ollama_provider.py", line 274, in generate_response
+    resp = self.client.chat(
+        model=self.model,
+    ...<3 lines>...
+        options=gen_options,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+httpx.ConnectError: Connection refused
+Context: model=qwen2.5:1.5b host=http://127.0.0.1:11434
+
+2026-10-27 18:44:30,769 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 18:44:30,773 - INFO - Agent: parsed intent=unknown, entities={'raw': 'do something weird that is not defined'}
+2026-10-27 18:44:30,775 - INFO - LLM: provider ready: DummyLLMProvider (cached for reuse).
+2026-10-27 18:44:30,778 - ERROR - Unexpected UnboundLocalError in agent during route_intent[unknown]: cannot access local variable 'config' where it is not associated with a value
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 324, in process_input
+    response = self._route_intent(intent, status_callback, on_token)
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 401, in _route_intent
+    return self._handle_with_llm(intent, status_callback, on_token)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 645, in _handle_with_llm
+    return handle_ambiguous_intent(intent.raw_input, status_callback=status_callback,
+                                   on_token=on_token)
+  File "C:\Users\yessa\Desktop\ZERO\core\llm.py", line 158, in handle_ambiguous_intent
+    name = config.get("assistant.name", "ZERO")
+           ^^^^^^
+UnboundLocalError: cannot access local variable 'config' where it is not associated with a value
+Context: input='do something weird that is not defined'
+
+2026-10-27 18:45:02,243 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 18:45:02,247 - INFO - Agent: parsed intent=unknown, entities={'raw': 'do something weird that is not defined'}
+2026-10-27 18:45:02,251 - INFO - LLM: provider ready: DummyLLMProvider (cached for reuse).
+2026-10-27 18:45:02,252 - ERROR - Unexpected UnboundLocalError in agent during route_intent[unknown]: cannot access local variable 'config' where it is not associated with a value
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 324, in process_input
+    response = self._route_intent(intent, status_callback, on_token)
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 401, in _route_intent
+    return self._handle_with_llm(intent, status_callback, on_token)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 645, in _handle_with_llm
+    return handle_ambiguous_intent(intent.raw_input, status_callback=status_callback,
+                                   on_token=on_token)
+  File "C:\Users\yessa\Desktop\ZERO\core\llm.py", line 158, in handle_ambiguous_intent
+    name = config.get("assistant.name", "ZERO")
+           ^^^^^^
+UnboundLocalError: cannot access local variable 'config' where it is not associated with a value
+Context: input='do something weird that is not defined'
+
+2026-10-27 18:45:24,236 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 18:45:24,240 - INFO - Agent: parsed intent=unknown, entities={'raw': 'do something weird that is not defined'}
+2026-10-27 18:45:24,242 - INFO - LLM: provider ready: DummyLLMProvider (cached for reuse).
+2026-10-27 18:45:24,242 - INFO - LLM: No tool keywords matched; running as pure conversation (0 tools).
+2026-10-27 18:45:24,242 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:45:24,420 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:45:24,586 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:45:24,586 - ERROR - Model 'qwen2.5:1.5b' is not installed. Run:  ollama pull qwen2.5:1.5b
+2026-10-27 18:45:24,752 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:45:24,753 - ERROR - Unexpected ConnectError in OllamaProvider during ollama_request: Connection refused
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\providers\ollama_provider.py", line 274, in generate_response
+    resp = self.client.chat(
+        model=self.model,
+    ...<3 lines>...
+        options=gen_options,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+httpx.ConnectError: Connection refused
+Context: model=qwen2.5:1.5b host=http://127.0.0.1:11434
+
+2026-10-27 18:45:27,562 - INFO - Search engine: searching for 'sunset' (filter=file)
+2026-10-27 18:45:27,626 - INFO - Search complete. Found 3 match(es) for 'sunset'.
+2026-10-27 18:45:28,290 - INFO - Search engine: searching for 'test_query' (filter=any)
+2026-10-27 18:45:28,396 - INFO - Search complete. Found 11 match(es) for 'test_query'.
+2026-10-27 18:45:31,002 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 18:45:31,012 - INFO - Agent: parsed intent=unknown, entities={'raw': 'do something weird that is not defined'}
+2026-10-27 18:45:31,012 - INFO - LLM: provider ready: DummyLLMProvider (cached for reuse).
+2026-10-27 18:45:31,013 - INFO - LLM: No tool keywords matched; running as pure conversation (0 tools).
+2026-10-27 18:45:31,013 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:45:31,622 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:45:32,047 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:45:32,047 - ERROR - Model 'qwen2.5:1.5b' is not installed. Run:  ollama pull qwen2.5:1.5b
+2026-10-27 18:45:32,411 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:45:32,417 - ERROR - Unexpected ConnectError in OllamaProvider during ollama_request: Connection refused
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\providers\ollama_provider.py", line 274, in generate_response
+    resp = self.client.chat(
+        model=self.model,
+    ...<3 lines>...
+        options=gen_options,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+httpx.ConnectError: Connection refused
+Context: model=qwen2.5:1.5b host=http://127.0.0.1:11434
+
+2026-10-27 18:45:37,858 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:45:37,892 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:45:38,896 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:45:38,903 - ERROR - Unexpected TypeError in agent during route_intent[unknown]: 'ConversationTurn' object is not subscriptable
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 324, in process_input
+    response = self._route_intent(intent, status_callback, on_token)
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 401, in _route_intent
+    return self._handle_with_llm(intent, status_callback, on_token)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 645, in _handle_with_llm
+    return handle_ambiguous_intent(intent.raw_input, status_callback=status_callback,
+                                   on_token=on_token)
+  File "C:\Users\yessa\Desktop\ZERO\core\llm.py", line 174, in handle_ambiguous_intent
+    role = "assistant" if turn["role"] == "assistant" else "user"
+                          ~~~~^^^^^^^^
+TypeError: 'ConversationTurn' object is not subscriptable
+Context: input='hello'
+
+2026-10-27 18:45:38,904 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you?'}
+2026-10-27 18:45:38,904 - ERROR - Unexpected TypeError in agent during route_intent[unknown]: 'ConversationTurn' object is not subscriptable
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 324, in process_input
+    response = self._route_intent(intent, status_callback, on_token)
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 401, in _route_intent
+    return self._handle_with_llm(intent, status_callback, on_token)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 645, in _handle_with_llm
+    return handle_ambiguous_intent(intent.raw_input, status_callback=status_callback,
+                                   on_token=on_token)
+  File "C:\Users\yessa\Desktop\ZERO\core\llm.py", line 174, in handle_ambiguous_intent
+    role = "assistant" if turn["role"] == "assistant" else "user"
+                          ~~~~^^^^^^^^
+TypeError: 'ConversationTurn' object is not subscriptable
+Context: input='how are you?'
+
+2026-10-27 18:45:38,904 - INFO - Agent: parsed intent=find, entities={'target': 'my physics notes'}
+2026-10-27 18:45:38,909 - INFO - Searching for application: 'physics notes'
+2026-10-27 18:45:38,910 - INFO - Search engine: searching for 'physics notes' (filter=any)
+2026-10-27 18:45:39,032 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 18:45:39,032 - INFO - Agent: tool=find status=success time=127.6ms
+2026-10-27 18:45:54,829 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:45:55,471 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:45:55,473 - ERROR - Unexpected TypeError in agent during route_intent[unknown]: 'ConversationTurn' object is not subscriptable
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 324, in process_input
+    response = self._route_intent(intent, status_callback, on_token)
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 401, in _route_intent
+    return self._handle_with_llm(intent, status_callback, on_token)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\Desktop\ZERO\core\agent.py", line 645, in _handle_with_llm
+    return handle_ambiguous_intent(intent.raw_input, status_callback=status_callback,
+                                   on_token=on_token)
+  File "C:\Users\yessa\Desktop\ZERO\core\llm.py", line 174, in handle_ambiguous_intent
+    role = "assistant" if turn["role"] == "assistant" else "user"
+                          ~~~~^^^^^^^^
+TypeError: 'ConversationTurn' object is not subscriptable
+Context: input='hello'
+
+2026-10-27 18:46:13,951 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 18:46:13,956 - INFO - Agent: parsed intent=unknown, entities={'raw': 'do something weird that is not defined'}
+2026-10-27 18:46:13,957 - INFO - LLM: provider ready: DummyLLMProvider (cached for reuse).
+2026-10-27 18:46:13,958 - INFO - LLM: No tool keywords matched; running as pure conversation (0 tools).
+2026-10-27 18:46:13,958 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:46:14,153 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:46:14,325 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:46:14,325 - ERROR - Model 'qwen2.5:1.5b' is not installed. Run:  ollama pull qwen2.5:1.5b
+2026-10-27 18:46:14,492 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:46:14,493 - ERROR - Unexpected ConnectError in OllamaProvider during ollama_request: Connection refused
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\providers\ollama_provider.py", line 274, in generate_response
+    resp = self.client.chat(
+        model=self.model,
+    ...<3 lines>...
+        options=gen_options,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+httpx.ConnectError: Connection refused
+Context: model=qwen2.5:1.5b host=http://127.0.0.1:11434
+
+2026-10-27 18:46:15,588 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:46:15,609 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:46:16,613 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:46:16,616 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:46:16,616 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:46:21,288 - INFO - Ollama: streamed 9 chunks (34 chars).
+2026-10-27 18:46:21,289 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you?'}
+2026-10-27 18:46:21,289 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:46:21,289 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:46:24,120 - INFO - Ollama: streamed 27 chunks (106 chars).
+2026-10-27 18:46:24,121 - INFO - Agent: parsed intent=find, entities={'target': 'my physics notes'}
+2026-10-27 18:46:24,131 - INFO - Searching for application: 'physics notes'
+2026-10-27 18:46:24,132 - INFO - Search engine: searching for 'physics notes' (filter=any)
+2026-10-27 18:46:24,351 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 18:46:24,351 - INFO - Agent: tool=find status=success time=228.3ms
+2026-10-27 18:46:38,586 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:46:40,770 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:46:41,777 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:46:41,783 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:46:41,783 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:46:45,980 - INFO - Ollama: streamed 9 chunks (32 chars).
+2026-10-27 18:46:45,980 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you?'}
+2026-10-27 18:46:45,980 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:46:45,981 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:46:49,199 - INFO - Ollama: streamed 27 chunks (108 chars).
+2026-10-27 18:46:49,199 - INFO - Agent: parsed intent=find, entities={'target': 'my physics notes'}
+2026-10-27 18:46:49,212 - INFO - Searching for application: 'physics notes'
+2026-10-27 18:46:49,214 - INFO - Search engine: searching for 'physics notes' (filter=any)
+2026-10-27 18:46:49,543 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 18:46:49,543 - INFO - Agent: tool=find status=success time=342.4ms
+2026-10-27 18:48:12,461 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:48:13,838 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:48:14,842 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:48:14,845 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:48:14,845 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:48:17,071 - INFO - Ollama: streamed 9 chunks (32 chars).
+2026-10-27 18:48:17,072 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you?'}
+2026-10-27 18:48:17,072 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:48:17,072 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:48:19,849 - INFO - Ollama: streamed 27 chunks (108 chars).
+2026-10-27 18:48:19,849 - INFO - Agent: parsed intent=find, entities={'target': 'my physics notes'}
+2026-10-27 18:48:19,857 - INFO - Searching for application: 'physics notes'
+2026-10-27 18:48:19,858 - INFO - Search engine: searching for 'physics notes' (filter=any)
+2026-10-27 18:48:19,996 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 18:48:19,996 - INFO - Agent: tool=find status=success time=146.4ms
+2026-10-27 18:49:31,192 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:49:31,203 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:49:32,204 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:49:32,204 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:49:33,845 - INFO - Ollama: streamed 9 chunks (34 chars).
+2026-10-27 18:49:59,564 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:49:59,585 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:50:01,957 - INFO - Ollama: streamed 9 chunks (32 chars).
+2026-10-27 18:54:47,332 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:54:48,353 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:54:48,353 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:54:50,432 - INFO - Ollama: streamed 9 chunks (34 chars).
+2026-10-27 18:54:50,964 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:54:50,964 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:54:53,287 - INFO - Ollama: streamed 26 chunks (105 chars).
+2026-10-27 18:54:53,789 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:54:53,789 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:54:55,226 - INFO - Ollama: streamed 9 chunks (34 chars).
+2026-10-27 18:55:39,142 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:55:40,172 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:55:40,172 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:55:42,241 - INFO - Ollama: streamed 9 chunks (34 chars).
+2026-10-27 18:57:00,074 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:57:01,093 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:57:01,093 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:57:01,642 - INFO - Ollama: streamed 9 chunks (32 chars).
+2026-10-27 18:57:06,857 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:57:06,881 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:57:07,885 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:57:07,890 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:57:07,890 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:57:09,549 - INFO - Ollama: streamed 9 chunks (32 chars).
+2026-10-27 18:57:09,552 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you?'}
+2026-10-27 18:57:09,552 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:57:09,552 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:57:12,941 - INFO - Ollama: streamed 38 chunks (161 chars).
+2026-10-27 18:57:12,942 - INFO - Agent: parsed intent=find, entities={'target': 'my physics notes'}
+2026-10-27 18:57:12,953 - INFO - Searching for application: 'physics notes'
+2026-10-27 18:57:12,955 - INFO - Search engine: searching for 'physics notes' (filter=any)
+2026-10-27 18:57:13,170 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 18:57:13,171 - INFO - Agent: tool=find status=success time=225.9ms
+2026-10-27 18:57:18,850 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:57:19,861 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:57:19,861 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:57:20,392 - INFO - Ollama: streamed 9 chunks (34 chars).
+2026-10-27 18:57:41,547 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:57:41,561 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:57:42,566 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:57:42,568 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:57:42,568 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:57:43,111 - INFO - Ollama: streamed 9 chunks (34 chars).
+2026-10-27 18:57:54,065 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:57:54,081 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:57:55,085 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:57:55,088 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:57:55,088 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:57:55,633 - INFO - Ollama: streamed 9 chunks (32 chars).
+2026-10-27 18:57:55,634 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you?'}
+2026-10-27 18:57:55,634 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:57:55,634 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:57:58,237 - INFO - Ollama: streamed 27 chunks (108 chars).
+2026-10-27 18:57:58,237 - INFO - Agent: parsed intent=find, entities={'target': 'my physics notes'}
+2026-10-27 18:57:58,244 - INFO - Searching for application: 'physics notes'
+2026-10-27 18:57:58,246 - INFO - Search engine: searching for 'physics notes' (filter=any)
+2026-10-27 18:57:58,419 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 18:57:58,420 - INFO - Agent: tool=find status=success time=182.0ms
+2026-10-27 18:58:15,550 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:58:15,576 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 18:58:16,580 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 18:58:16,585 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:58:16,585 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:58:17,148 - INFO - Ollama: streamed 9 chunks (32 chars).
+2026-10-27 18:58:17,149 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you?'}
+2026-10-27 18:58:17,149 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 18:58:17,149 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:58:18,577 - INFO - Ollama: streamed 26 chunks (105 chars).
+2026-10-27 18:58:18,577 - INFO - Agent: parsed intent=info, entities={'target': 'the capital of france?'}
+2026-10-27 18:58:18,617 - INFO - Searching for application: 'capital of france'
+2026-10-27 18:58:18,618 - INFO - Search engine: searching for 'capital of france' (filter=any)
+2026-10-27 18:58:18,831 - INFO - Search complete. Found 0 match(es) for 'capital of france'.
+2026-10-27 18:58:18,831 - INFO - info: no results for 'capital of france'
+2026-10-27 18:58:18,831 - INFO - Agent: tool=info status=success time=254.1ms
+2026-10-27 18:58:18,831 - INFO - Agent: parsed intent=unknown, entities={'raw': 'Can you check my battery and disk space?'}
+2026-10-27 18:58:18,831 - INFO - LLM: Heuristic filtered from 34 down to 1 tools.
+2026-10-27 18:58:18,831 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:58:18,831 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:58:57,962 - INFO - Search engine: searching for 'sunset' (filter=file)
+2026-10-27 18:58:58,023 - INFO - Search complete. Found 3 match(es) for 'sunset'.
+2026-10-27 18:58:58,744 - INFO - Search engine: searching for 'test_query' (filter=any)
+2026-10-27 18:58:58,849 - INFO - Search complete. Found 11 match(es) for 'test_query'.
+2026-10-27 18:59:01,234 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 18:59:01,241 - INFO - Agent: parsed intent=unknown, entities={'raw': 'do something weird that is not defined'}
+2026-10-27 18:59:01,241 - INFO - LLM: provider ready: DummyLLMProvider (cached for reuse).
+2026-10-27 18:59:01,241 - INFO - LLM: No tool keywords matched; running as pure conversation (0 tools).
+2026-10-27 18:59:01,241 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:59:01,642 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:59:01,978 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:59:01,978 - ERROR - Model 'qwen2.5:1.5b' is not installed. Run:  ollama pull qwen2.5:1.5b
+2026-10-27 18:59:02,221 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:59:02,226 - ERROR - Unexpected ConnectError in OllamaProvider during ollama_request: Connection refused
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\providers\ollama_provider.py", line 281, in generate_response
+    resp = self.client.chat(
+        model=self.model,
+    ...<3 lines>...
+        options=gen_options,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+httpx.ConnectError: Connection refused
+Context: model=qwen2.5:1.5b host=http://127.0.0.1:11434
+
+2026-10-27 18:59:04,821 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:59:04,824 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:59:06,029 - INFO - LLM: Heuristic filtered from 34 down to 2 tools.
+2026-10-27 18:59:06,029 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:59:06,029 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:59:11,062 - INFO - Ollama: Selected tool 'find' with args {'query': 'physics notes', 'target_type': 'file'}
+2026-10-27 18:59:11,073 - INFO - Search engine: searching for 'physics notes' (filter=file)
+2026-10-27 18:59:11,312 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 18:59:11,312 - INFO - Ollama: Tool 'find' result length=177
+2026-10-27 18:59:11,312 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 2/3)
+2026-10-27 18:59:16,306 - INFO - LLM: Heuristic filtered from 34 down to 3 tools.
+2026-10-27 18:59:16,306 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:59:16,306 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:59:21,499 - INFO - Ollama: Selected tool 'find' with args {'query': 'physics notes', 'target_type': 'file'}
+2026-10-27 18:59:21,500 - INFO - Search engine: searching for 'physics notes' (filter=file)
+2026-10-27 18:59:21,665 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 18:59:21,665 - INFO - Ollama: Tool 'find' result length=177
+2026-10-27 18:59:21,665 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 2/3)
+2026-10-27 18:59:36,619 - INFO - Search engine: searching for 'sunset' (filter=file)
+2026-10-27 18:59:36,682 - INFO - Search complete. Found 3 match(es) for 'sunset'.
+2026-10-27 18:59:37,267 - INFO - Search engine: searching for 'test_query' (filter=any)
+2026-10-27 18:59:37,419 - INFO - Search complete. Found 11 match(es) for 'test_query'.
+2026-10-27 18:59:39,759 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 18:59:39,768 - INFO - Agent: parsed intent=unknown, entities={'raw': 'do something weird that is not defined'}
+2026-10-27 18:59:39,769 - INFO - LLM: provider ready: DummyLLMProvider (cached for reuse).
+2026-10-27 18:59:39,769 - INFO - LLM: No tool keywords matched; running as pure conversation (0 tools).
+2026-10-27 18:59:39,769 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:59:40,150 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:59:40,524 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:59:40,524 - ERROR - Model 'qwen2.5:1.5b' is not installed. Run:  ollama pull qwen2.5:1.5b
+2026-10-27 18:59:40,754 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:59:40,756 - ERROR - Unexpected ConnectError in OllamaProvider during ollama_request: Connection refused
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\providers\ollama_provider.py", line 281, in generate_response
+    resp = self.client.chat(
+        model=self.model,
+    ...<3 lines>...
+        options=gen_options,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+httpx.ConnectError: Connection refused
+Context: model=qwen2.5:1.5b host=http://127.0.0.1:11434
+
+2026-10-27 18:59:44,475 - INFO - Search engine: searching for 'sunset' (filter=file)
+2026-10-27 18:59:44,546 - INFO - Search complete. Found 3 match(es) for 'sunset'.
+2026-10-27 18:59:45,154 - INFO - Search engine: searching for 'test_query' (filter=any)
+2026-10-27 18:59:45,372 - INFO - Search complete. Found 11 match(es) for 'test_query'.
+2026-10-27 18:59:47,708 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 18:59:47,719 - INFO - Agent: parsed intent=unknown, entities={'raw': 'do something weird that is not defined'}
+2026-10-27 18:59:47,719 - INFO - LLM: provider ready: DummyLLMProvider (cached for reuse).
+2026-10-27 18:59:47,720 - INFO - LLM: No tool keywords matched; running as pure conversation (0 tools).
+2026-10-27 18:59:47,720 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 18:59:48,242 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 18:59:48,635 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:59:48,636 - ERROR - Model 'qwen2.5:1.5b' is not installed. Run:  ollama pull qwen2.5:1.5b
+2026-10-27 18:59:48,898 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 18:59:48,903 - ERROR - Unexpected ConnectError in OllamaProvider during ollama_request: Connection refused
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\providers\ollama_provider.py", line 281, in generate_response
+    resp = self.client.chat(
+        model=self.model,
+    ...<3 lines>...
+        options=gen_options,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+httpx.ConnectError: Connection refused
+Context: model=qwen2.5:1.5b host=http://127.0.0.1:11434
+
+2026-10-27 19:00:03,194 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 19:00:03,196 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 19:00:03,512 - INFO - LLM: Heuristic filtered from 34 down to 2 tools.
+2026-10-27 19:00:03,512 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:00:03,512 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 19:00:08,230 - INFO - Ollama: Selected tool 'find' with args {'query': 'physics notes', 'target_type': 'file'}
+2026-10-27 19:00:08,239 - INFO - Search engine: searching for 'physics notes' (filter=file)
+2026-10-27 19:00:08,447 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 19:00:08,447 - INFO - Ollama: Tool 'find' result length=177
+2026-10-27 19:00:08,447 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 2/3)
+2026-10-27 19:00:10,658 - INFO - LLM: Heuristic filtered from 34 down to 3 tools.
+2026-10-27 19:00:10,659 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:00:10,659 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 19:00:15,849 - INFO - Ollama: Selected tool 'find' with args {'query': 'physics notes', 'target_type': 'file'}
+2026-10-27 19:00:15,850 - INFO - Search engine: searching for 'physics notes' (filter=file)
+2026-10-27 19:00:16,002 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 19:00:16,003 - INFO - Ollama: Tool 'find' result length=177
+2026-10-27 19:00:16,003 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 2/3)
+2026-10-27 19:01:43,457 - INFO - User entered command: 'exit'
+2026-10-27 19:01:43,472 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 19:01:43,575 - INFO - ZERO Assistant v0.6.1 Shutting Down
+2026-10-27 19:01:43,576 - INFO - ========================================
+2026-10-27 19:01:45,465 - INFO - ========================================
+2026-10-27 19:01:45,465 - INFO - ZERO Assistant v0.6.1 Started
+2026-10-27 19:01:45,465 - INFO - ========================================
+2026-10-27 19:01:45,485 - INFO - Starting application index build...
+2026-10-27 19:01:46,316 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 19:01:46,500 - INFO - Ollama health check passed.
+2026-10-27 19:01:46,542 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 19:01:47,766 - INFO - User entered command: 'hello'
+2026-10-27 19:01:47,770 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 19:01:47,770 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 19:01:47,770 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:01:49,600 - INFO - Ollama: streamed 9 chunks (32 chars).
+2026-10-27 19:01:53,947 - INFO - Application index built successfully. Found 775 unique application names.
+2026-10-27 19:01:56,210 - INFO - User entered command: 'can u check the ram usage'
+2026-10-27 19:01:56,211 - INFO - Agent: parsed intent=unknown, entities={'raw': 'can u check the ram usage'}
+2026-10-27 19:01:56,211 - INFO - LLM: Heuristic filtered from 34 down to 1 tools.
+2026-10-27 19:01:56,212 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:01:56,212 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 19:01:59,771 - INFO - Ollama: Selected tool 'system_info' with args {'metric': 'memory'}
+2026-10-27 19:02:00,224 - INFO - Ollama: Tool 'system_info' result length=73
+2026-10-27 19:02:00,224 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 2/3)
+2026-10-27 19:02:24,727 - INFO - User entered command: 'how is my disk space looking?'
+2026-10-27 19:02:24,728 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how is my disk space looking?'}
+2026-10-27 19:02:24,728 - INFO - LLM: Heuristic filtered from 34 down to 1 tools.
+2026-10-27 19:02:24,729 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:02:24,729 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 19:02:45,293 - INFO - User entered command: 'are these data correct?'
+2026-10-27 19:02:45,294 - INFO - Agent: parsed intent=unknown, entities={'raw': 'are these data correct?'}
+2026-10-27 19:02:45,294 - INFO - LLM: No tool keywords matched; running as pure conversation (0 tools).
+2026-10-27 19:02:45,295 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:02:48,715 - INFO - Ollama: streamed 9 chunks (38 chars).
+2026-10-27 19:08:28,676 - INFO - ========================================
+2026-10-27 19:08:28,676 - INFO - ZERO Assistant v0.6.1 Started
+2026-10-27 19:08:28,676 - INFO - ========================================
+2026-10-27 19:08:28,693 - INFO - Starting application index build...
+2026-10-27 19:08:29,549 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 19:08:29,738 - INFO - Ollama health check passed.
+2026-10-27 19:08:29,739 - INFO - User entered command: 'hello'
+2026-10-27 19:08:29,744 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 19:08:29,745 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 19:08:29,745 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:08:29,779 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 19:08:31,901 - INFO - Ollama: streamed 9 chunks (32 chars).
+2026-10-27 19:08:31,901 - INFO - User entered command: 'exit'
+2026-10-27 19:08:31,902 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 19:08:32,003 - INFO - ZERO Assistant v0.6.1 Shutting Down
+2026-10-27 19:08:32,003 - INFO - ========================================
+2026-10-27 19:32:39,616 - INFO - ========================================
+2026-10-27 19:32:39,617 - INFO - ZERO Assistant v0.6.1 Started
+2026-10-27 19:32:39,617 - INFO - ========================================
+2026-10-27 19:32:39,638 - INFO - Starting application index build...
+2026-10-27 19:32:40,577 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 19:32:40,782 - INFO - Ollama health check passed.
+2026-10-27 19:32:40,784 - INFO - User entered command: 'hello'
+2026-10-27 19:32:40,789 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 19:32:40,790 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 19:32:40,790 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:32:40,829 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 19:32:42,929 - INFO - Ollama: streamed 9 chunks (32 chars).
+2026-10-27 19:32:42,930 - INFO - User entered command: 'exit'
+2026-10-27 19:32:42,931 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 19:32:43,033 - INFO - ZERO Assistant v0.6.1 Shutting Down
+2026-10-27 19:32:43,033 - INFO - ========================================
+2026-10-27 19:35:03,356 - INFO - Search engine: searching for 'sunset' (filter=file)
+2026-10-27 19:35:03,486 - INFO - Search complete. Found 3 match(es) for 'sunset'.
+2026-10-27 19:35:04,100 - INFO - Search engine: searching for 'test_query' (filter=any)
+2026-10-27 19:35:04,335 - INFO - Search complete. Found 11 match(es) for 'test_query'.
+2026-10-27 19:35:07,033 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 19:35:07,043 - INFO - Agent: parsed intent=unknown, entities={'raw': 'do something weird that is not defined'}
+2026-10-27 19:35:07,044 - INFO - LLM: provider ready: DummyLLMProvider (cached for reuse).
+2026-10-27 19:35:07,051 - INFO - LLM: No tool keywords matched; running as pure conversation (0 tools).
+2026-10-27 19:35:07,052 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:35:07,738 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 19:35:08,131 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 19:35:08,131 - ERROR - Model 'qwen2.5:1.5b' is not installed. Run:  ollama pull qwen2.5:1.5b
+2026-10-27 19:35:08,441 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 19:35:08,450 - ERROR - Unexpected ConnectError in OllamaProvider during ollama_request: Connection refused
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\providers\ollama_provider.py", line 281, in generate_response
+    resp = self.client.chat(
+        model=self.model,
+    ...<3 lines>...
+        options=gen_options,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+httpx.ConnectError: Connection refused
+Context: model=qwen2.5:1.5b host=http://127.0.0.1:11434
+
+2026-10-27 19:36:06,482 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 19:36:06,484 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 19:36:06,848 - INFO - LLM: Heuristic filtered from 34 down to 2 tools.
+2026-10-27 19:36:06,848 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:36:06,848 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 19:36:08,496 - INFO - Ollama: Selected tool 'find' with args {'query': 'physics notes', 'target_type': 'file'}
+2026-10-27 19:36:08,506 - INFO - Search engine: searching for 'physics notes' (filter=file)
+2026-10-27 19:36:08,712 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 19:36:08,713 - INFO - Ollama: Tool 'find' result length=177
+2026-10-27 19:36:08,713 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 2/3)
+2026-10-27 19:36:12,701 - INFO - LLM: Heuristic filtered from 34 down to 3 tools.
+2026-10-27 19:36:12,701 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:36:12,701 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 19:36:17,978 - INFO - Ollama: Selected tool 'find' with args {'query': 'physics notes', 'target_type': 'file'}
+2026-10-27 19:36:17,979 - INFO - Search engine: searching for 'physics notes' (filter=file)
+2026-10-27 19:36:18,165 - INFO - Search complete. Found 2 match(es) for 'physics notes'.
+2026-10-27 19:36:18,165 - INFO - Ollama: Tool 'find' result length=177
+2026-10-27 19:36:18,166 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 2/3)
+2026-10-27 19:36:40,121 - INFO - ========================================
+2026-10-27 19:36:40,122 - INFO - ZERO Assistant v0.6.1 Started
+2026-10-27 19:36:40,122 - INFO - ========================================
+2026-10-27 19:36:40,143 - INFO - Starting application index build...
+2026-10-27 19:36:41,227 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 19:36:41,435 - INFO - Ollama health check passed.
+2026-10-27 19:36:41,438 - INFO - User entered command: 'hello'
+2026-10-27 19:36:41,444 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello'}
+2026-10-27 19:36:41,445 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 19:36:41,445 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:36:41,462 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 19:36:43,440 - INFO - Ollama: streamed 9 chunks (34 chars).
+2026-10-27 19:36:43,441 - INFO - User entered command: 'how are you?'
+2026-10-27 19:36:43,442 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are you?'}
+2026-10-27 19:36:43,442 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 19:36:43,442 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:36:47,244 - INFO - Ollama: streamed 26 chunks (103 chars).
+2026-10-27 19:36:47,244 - INFO - User entered command: 'What is the capital of France?'
+2026-10-27 19:36:47,245 - INFO - Agent: parsed intent=info, entities={'target': 'the capital of france?'}
+2026-10-27 19:36:47,246 - INFO - Searching for application: 'capital of france'
+2026-10-27 19:36:52,166 - INFO - Application index built successfully. Found 775 unique application names.
+2026-10-27 19:36:52,167 - INFO - Search engine: searching for 'capital of france' (filter=any)
+2026-10-27 19:36:52,286 - INFO - Search complete. Found 0 match(es) for 'capital of france'.
+2026-10-27 19:36:52,286 - INFO - info: no results for 'capital of france'
+2026-10-27 19:36:52,286 - INFO - Agent: tool=info status=success time=5040.3ms
+2026-10-27 19:36:52,378 - INFO - User entered command: 'exit'
+2026-10-27 19:36:52,379 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 19:36:52,479 - INFO - ZERO Assistant v0.6.1 Shutting Down
+2026-10-27 19:36:52,480 - INFO - ========================================
+2026-10-27 19:37:24,289 - INFO - Search engine: searching for 'sunset' (filter=file)
+2026-10-27 19:37:24,385 - INFO - Search complete. Found 3 match(es) for 'sunset'.
+2026-10-27 19:37:24,973 - INFO - Search engine: searching for 'test_query' (filter=any)
+2026-10-27 19:37:25,086 - INFO - Search complete. Found 11 match(es) for 'test_query'.
+2026-10-27 19:37:27,449 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 19:37:27,458 - INFO - Agent: parsed intent=unknown, entities={'raw': 'do something weird that is not defined'}
+2026-10-27 19:37:27,459 - INFO - LLM: provider ready: DummyLLMProvider (cached for reuse).
+2026-10-27 19:37:27,466 - INFO - LLM: No tool keywords matched; running as pure conversation (0 tools).
+2026-10-27 19:37:27,467 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:37:28,061 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 19:37:28,290 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 19:37:28,291 - ERROR - Model 'qwen2.5:1.5b' is not installed. Run:  ollama pull qwen2.5:1.5b
+2026-10-27 19:37:28,460 - INFO - Ollama: Calling 'qwen2.5:1.5b' (round 1/3)
+2026-10-27 19:37:28,464 - ERROR - Unexpected ConnectError in OllamaProvider during ollama_request: Connection refused
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\yessa\Desktop\ZERO\core\providers\ollama_provider.py", line 281, in generate_response
+    resp = self.client.chat(
+        model=self.model,
+    ...<3 lines>...
+        options=gen_options,
+    )
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\yessa\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+httpx.ConnectError: Connection refused
+Context: model=qwen2.5:1.5b host=http://127.0.0.1:11434
+
+2026-10-27 19:39:21,934 - INFO - User entered command: 'exit'
+2026-10-27 19:39:21,959 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 19:39:22,066 - INFO - ZERO Assistant v0.6.1 Shutting Down
+2026-10-27 19:39:22,067 - INFO - ========================================
+2026-10-27 19:39:24,717 - INFO - ========================================
+2026-10-27 19:39:24,718 - INFO - ZERO Assistant v0.6.1 Started
+2026-10-27 19:39:24,718 - INFO - ========================================
+2026-10-27 19:39:24,735 - INFO - Starting application index build...
+2026-10-27 19:39:25,576 - INFO - LLM: provider ready: OllamaProvider (cached for reuse).
+2026-10-27 19:39:25,765 - INFO - Ollama health check passed.
+2026-10-27 19:39:25,813 - INFO - Ollama: preloaded 'qwen2.5:1.5b' (keep_alive=30m).
+2026-10-27 19:39:29,759 - INFO - User entered command: 'hello zero'
+2026-10-27 19:39:29,764 - INFO - Agent: parsed intent=unknown, entities={'raw': 'hello zero'}
+2026-10-27 19:39:29,764 - INFO - LLM: Conversational intent detected. Bypassing tool schemas for speed.
+2026-10-27 19:39:29,764 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:39:31,081 - INFO - Application index built successfully. Found 775 unique application names.
+2026-10-27 19:39:31,974 - INFO - Ollama: streamed 9 chunks (32 chars).
+2026-10-27 19:39:37,529 - INFO - User entered command: 'how are u today'
+2026-10-27 19:39:37,530 - INFO - Agent: parsed intent=unknown, entities={'raw': 'how are u today'}
+2026-10-27 19:39:37,531 - INFO - LLM: No tool keywords matched; running as pure conversation (0 tools).
+2026-10-27 19:39:37,531 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:39:40,159 - INFO - Ollama: streamed 21 chunks (82 chars).
+2026-10-27 19:39:47,681 - INFO - User entered command: 'just tell me how r u feeling'
+2026-10-27 19:39:47,682 - INFO - Agent: parsed intent=unknown, entities={'raw': 'just tell me how r u feeling'}
+2026-10-27 19:39:47,683 - INFO - LLM: No tool keywords matched; running as pure conversation (0 tools).
+2026-10-27 19:39:47,683 - INFO - LLM: Generating response for ambiguous intent...
+2026-10-27 19:39:50,767 - INFO - Ollama: streamed 21 chunks (82 chars).
+2026-10-27 19:43:26,354 - INFO - User entered command: 'exit'
+2026-10-27 19:43:26,354 - INFO - Agent: parsed intent=exit, entities={}
+2026-10-27 19:43:26,460 - INFO - ZERO Assistant v0.6.1 Shutting Down
+2026-10-27 19:43:26,460 - INFO - ========================================

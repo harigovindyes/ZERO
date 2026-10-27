@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Assistant Features — ZERO Documentation</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Top Bar (mobile) -->
+    <div class="top-bar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <span class="top-bar-version" style="font-weight: 600;">ZERO v0.6.1</span>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="sidebar-title">ZERO</div>
+                <div class="sidebar-version">v0.6.1</div>
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+        </div>
+        <nav class="sidebar-nav"></nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="breadcrumb">
+            <a href="../index.html">Home</a> / <span>AI & Assistant Features</span>
+        </div>
+
+        <h1>AI & Assistant Features</h1>
+        <p>In version 0.6.1, ZERO was completely re-architected from a rigid command-line utility into a fully autonomous, intelligent Windows Desktop Assistant.</p>
+
+        <hr>
+
+        <h2>LLM & AI Configuration</h2>
+        <p>ZERO uses a provider-agnostic Large Language Model (LLM) layer to understand complex natural language, extract entities, and orchestrate tools. You can configure ZERO to run entirely locally using Ollama (free) or connect to a cloud provider like OpenAI.</p>
+        
+        <h3>Local AI (Ollama) - Completely Free</h3>
+        <p>To run ZERO locally with no API costs, install <a href="https://ollama.com">Ollama</a>. For machines with limited RAM (e.g., 4GB), we highly recommend using a lightweight model such as <code>qwen2.5:1.5b</code> or <code>phi3:mini</code>.</p>
+        <p>Edit your configuration (<code>%APPDATA%\ZERO\config.json</code>):</p>
+        <div class="command-block">
+            <div class="syntax">
+{
+  "ai": {
+    "provider": "ollama",
+    "model": "qwen2.5:1.5b",
+    "ollama_host": "http://127.0.0.1:11434"
+  }
+}
+            </div>
+        </div>
+
+        <h3>Cloud AI (OpenAI)</h3>
+        <p>If you prefer a powerful cloud model, you can use OpenAI.</p>
+        <div class="command-block">
+            <div class="syntax">
+{
+  "ai": {
+    "provider": "openai",
+    "model": "gpt-4o-mini"
+  }
+}
+            </div>
+        </div>
+        
+        <div class="note">
+            <div class="note-title">🔒 Security Tip</div>
+            <p>For OpenAI, you must set the <code>ZERO_API_KEY</code> environment variable. ZERO will prioritize the environment variable over the config file, ensuring your key is never written to disk by the application.</p>
+        </div>
+
+        <h2>Natural Language Understanding</h2>
+        <p>You no longer need to remember exact syntax like <code>find folder 99</code>. You can speak naturally:</p>
+        <ul>
+            <li>"Find my physics notes."</li>
+            <li>"Organize my Downloads folder."</li>
+            <li>"What's using the most memory?"</li>
+            <li>"Close the application that is frozen."</li>
+            <li>"Take a screenshot."</li>
+        </ul>
+        <p>ZERO uses over 100+ high-speed, local Regex patterns for instant intent resolution. If your command is highly ambiguous, ZERO falls back to the configured LLM to reason through your request.</p>
+
+        <h2>Safety & Permissions</h2>
+        <p>ZERO classifies every internal tool by risk:</p>
+        <ul>
+            <li><strong>🟢 Read-only:</strong> Searching, info, clipboard reading, and system stats execute instantly.</li>
+            <li><strong>🟡 Modifying:</strong> Creating files, moving, zipping, volume control, and screenshots execute instantly.</li>
+            <li><strong>🔴 Destructive & System-Critical:</strong> Deleting files, permanent deletion, process killing, shutting down, and restarting <strong>always require explicit Y/N confirmation</strong> before proceeding.</li>
+        </ul>
+
+        <h2>Memory & Context</h2>
+        <p>ZERO maintains an advanced 5-layer memory system to provide a continuous, contextual experience:</p>
+        <ol>
+            <li><strong>Conversation Context:</strong> Remembers what you just talked about.</li>
+            <li><strong>Task State:</strong> Keeps track of multi-step processes.</li>
+            <li><strong>Session Context:</strong> Tracks uptime, tool usage, and temporary session info.</li>
+            <li><strong>User Preferences:</strong> Learns your defaults (e.g. favorite directories).</li>
+            <li><strong>Long-Term Memory:</strong> Persists important facts and habits (stored locally in <code>%APPDATA%\ZERO\memory\long_term.json</code>).</li>
+        </ol>
+
+        <h2>Voice & Vision</h2>
+        <p>ZERO 0.6.1 introduces underlying architectures for Voice (STT/TTS) and Vision. When supported models are configured:</p>
+        <ul>
+            <li><strong>Vision:</strong> ZERO can ingest screenshots and image paths directly into its LLM context.</li>
+            <li><strong>Voice:</strong> Abstractions for local Speech-to-Text (like Whisper) or Text-to-Speech (like pyttsx3) allow for hands-free interactions.</li>
+        </ul>
+
+        <h2>Privacy Guarantee</h2>
+        <p>ZERO clearly separates local and cloud operations. Unless you configure a cloud AI provider, <strong>nothing</strong>—not your screenshots, microphone audio, clipboard, nor files—is sent to the cloud. All fast-path Regex parsing, file indexing, and search engine operations happen strictly on your local machine.</p>
+
+    </main>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+# Third-party dependencies
+keyboard==0.13.5
+pyttsx3
+SpeechRecognition
+PyAudio
+httpx
+ollama

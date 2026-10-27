@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO — Info Command</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="top-bar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <span class="top-bar-version" style="font-weight: 600;">ZERO v0.6.1</span>
+    </div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="sidebar-title">ZERO</div>
+                <div class="sidebar-version">v0.6.1</div>
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+        </div>
+        <nav class="sidebar-nav"></nav>
+    </aside>
+    <main class="main-content">
+        <h1>Info Command</h1>
+
+        <h2>Description</h2>
+        <p>The <code>info</code> command searches for files, folders, and applications across your system and displays detailed metadata about them. It uses ZERO's Smart Search ranking engine to always prioritize the most relevant matches.</p>
+
+        <h2>Syntax</h2>
+        <div class="command-block">
+            <div class="syntax">info &lt;query&gt;</div>
+            <div class="syntax">info &lt;filter&gt; &lt;query&gt;</div>
+        </div>
+
+        <h2>Examples</h2>
+        <div class="command-block">
+            <div class="example">🔍 info report.pdf</div>
+            <div class="example">🔍 info folder Projects</div>
+            <div class="example">🔍 info file report</div>
+            <div class="example">🔍 info app chrome</div>
+            <div class="example">🔍 info photo sunset</div>
+            <div class="example">🔍 info pdf assignment</div>
+        </div>
+
+        <h2>Supported Filters</h2>
+        <ul>
+            <li><code>folder</code> — Search only for folders</li>
+            <li><code>file</code> — Search only for files</li>
+            <li><code>app</code> — Search only for applications</li>
+            <li><code>photo</code> — Images (.jpg, .png, etc.)</li>
+            <li><code>video</code> — Videos (.mp4, .mkv, etc.)</li>
+            <li><code>music</code> — Audio (.mp3, .wav, etc.)</li>
+            <li><code>pdf</code> — PDF documents</li>
+            <li><code>document</code> — Word, Text, Markdown</li>
+            <li><code>spreadsheet</code> — Excel, CSV</li>
+            <li><code>presentation</code> — PowerPoint</li>
+            <li><code>archive</code> — Zip, Rar, 7z</li>
+            <li><code>code</code> — Source code files</li>
+        </ul>
+
+        <h2>Expected Output</h2>
+        <p>If a single result is matched (or after you select one from multiple matches), detailed metadata is shown. For example:</p>
+        <pre>
+--- Information: report.pdf ---
+Type: File
+Extension: .pdf
+Location: C:\Users\Alice\Documents\report.pdf
+Size: 12.50 MB
+Created Date: 2026-05-10 14:00:00
+Last Modified Date: 2026-07-20 09:30:00
+Read-only: No
+Hidden: No</pre>
+
+        <h2>Notes</h2>
+        <div class="note">
+            <div class="note-title">👀 Read-Only</div>
+            <p>The <code>info</code> command will <b>never</b> open files or launch applications. It is strictly for viewing metadata.</p>
+        </div>
+        <div class="note">
+            <div class="note-title">🗂️ Folder Statistics</div>
+            <p>For folders, ZERO automatically calculates total contents and size. Very large directories may omit exact sizes to avoid long hangs.</p>
+        </div>
+        <div class="note">
+            <div class="note-title">📄 Many Results</div>
+            <p>When more than 15 results are found, the first 15 are displayed. Type
+                <code>show more</code> to page through the remaining results.
+            </p>
+        </div>
+
+        <h2>Related Commands</h2>
+        <ul>
+            <li><a href="find.html">Find</a></li>
+            <li><a href="open.html">Open</a></li>
+        </ul>
+    </main>
+    <script src="../script.js"></script>
+</body>
+
+</html>

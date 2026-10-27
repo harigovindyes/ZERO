@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO — Rename</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="top-bar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <span class="top-bar-version" style="font-weight: 600;">ZERO v0.6.1</span>
+    </div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="sidebar-title">ZERO</div>
+                <div class="sidebar-version">v0.6.1</div>
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+        </div>
+        <nav class="sidebar-nav"></nav>
+    </aside>
+    <main class="main-content">
+        <h1>Rename</h1>
+
+        <h2>Description</h2>
+        <p>Renames a file or folder. ZERO searches your user directories to find the item, then renames it to the new
+            name.</p>
+
+        <h2>Syntax</h2>
+        <div class="command-block">
+            <div class="syntax">rename <old_name> to <new_name>
+            </div>
+            <div class="syntax">rename folder <old_name> to <new_name>
+            </div>
+        </div>
+
+        <h2>Examples</h2>
+        <div class="command-block">
+            <div class="example">✓ rename notes.txt to physics_notes.txt</div>
+            <div class="example">✓ rename folder Games to Retro Games</div>
+        </div>
+
+        <h2>Supported Inputs</h2>
+        <ul>
+            <li>File name with extension</li>
+            <li>Folder name</li>
+            <li><code>folder</code> keyword to target folders explicitly</li>
+            <li><code>to</code> separator between old and new name</li>
+            <li>Number — select from multiple matches</li>
+            <li><code>show more</code> — paginate through results</li>
+            <li><code>cancel</code> — abort the operation</li>
+        </ul>
+
+        <h2>Notes</h2>
+        <div class="note">
+            <div class="note-title">🔍 Search Scope</div>
+            <p>ZERO searches Desktop, Documents, Downloads, Pictures, Videos, and Music directories.</p>
+        </div>
+        <div class="note">
+            <div class="note-title">⚠️ Conflict Detection</div>
+            <p>If the new name already exists in the same location, ZERO will prompt you to replace, auto-rename, or
+                cancel.</p>
+        </div>
+
+        <h2>Related Commands</h2>
+        <ul>
+            <li><a href="create.html">Create</a></li>
+            <li><a href="copy.html">Copy</a></li>
+            <li><a href="move.html">Move</a></li>
+        </ul>
+    </main>
+    <script src="../script.js"></script>
+</body>
+
+</html>

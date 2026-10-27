@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO — Open</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="top-bar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <span class="top-bar-version" style="font-weight: 600;">ZERO v0.6.1</span>
+    </div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="sidebar-title">ZERO</div>
+                <div class="sidebar-version">v0.6.1</div>
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+        </div>
+        <nav class="sidebar-nav"></nav>
+    </aside>
+    <main class="main-content">
+        <h1>Open</h1>
+
+        <h2>Description</h2>
+        <p>Opens an application, file, or folder. ZERO searches applications first, then files, then folders — or
+            targets a specific type with the <code>folder</code> keyword.</p>
+
+        <h2>Syntax</h2>
+        <div class="command-block">
+            <div class="syntax">open &lt;name&gt;
+            </div>
+            <div class="syntax">open folder &lt;name&gt;
+            </div>
+            <div class="syntax">open &lt;file-type&gt; &lt;name&gt;
+            </div>
+        </div>
+
+        <h2>Examples</h2>
+        <div class="command-block">
+            <div class="example">❤️ Open documents</div>
+            <div class="example">❤️ Open notes.txt</div>
+            <div class="example">❤️ Open folder Games</div>
+            <div class="example">❤️ Open photo sunset</div>
+            <div class="example">❤️ Open pdf report</div>
+            <div class="example">❤️ Open Calculator</div>
+        </div>
+
+        <h2>Supported Inputs</h2>
+        <ul>
+            <li>Application name (exact or partial)</li>
+            <li>File name with extension</li>
+            <li>Folder name</li>
+            <li><code>folder</code> keyword to target folders explicitly</li>
+            <li><code>photo, video, music, pdf, document, spreadsheet, presentation, archive, code</code> keywords to target specific file types</li>
+            <li>Number — select from multiple matches</li>
+            <li><code>show more</code> — paginate through results</li>
+            <li><code>cancel</code> — abort the operation</li>
+        </ul>
+
+        <h2>Notes</h2>
+        <div class="note">
+            <div class="note-title">📋 Search Priority</div>
+            <p>ZERO searches in this order: 1) Installed applications, 2) Files, 3) Folders. Use
+                <code>open folder <name></code> to search only folders.</p>
+        </div>
+        <div class="note">
+            <div class="note-title">🪟 Window Management</div>
+            <p>If an application is already running, ZERO brings it to the front. New application windows are maximized
+                automatically.</p>
+        </div>
+
+        <h2>Related Commands</h2>
+        <ul>
+            <li><a href="create.html">Create</a></li>
+            <li><a href="rename.html">Rename</a></li>
+            <li><a href="refresh.html">Refresh</a></li>
+        </ul>
+    </main>
+    <script src="../script.js"></script>
+</body>
+
+</html>

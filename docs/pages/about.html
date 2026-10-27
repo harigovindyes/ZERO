@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO — About</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="top-bar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <span class="top-bar-version" style="font-weight: 600;">ZERO v0.6.1</span>
+    </div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="sidebar-title">ZERO</div>
+                <div class="sidebar-version">v0.6.1</div>
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+        </div>
+        <nav class="sidebar-nav"></nav>
+    </aside>
+    <main class="main-content">
+        <h1>About</h1>
+
+        <h2>Description</h2>
+        <p>Displays information about the ZERO Assistant, including the current version, platform, and Python version.</p>
+
+        <h2>Syntax</h2>
+        <div class="command-block">
+            <div class="syntax">about</div>
+        </div>
+
+        <h2>Examples</h2>
+        <div class="command-block">
+            <div class="example">✓ about</div>
+        </div>
+
+        <h2>Notes</h2>
+        <div class="note">
+            <div class="note-title">ℹ️ Output</div>
+            <p>The <code>about</code> command prints the ZERO version number, current status, operating system,
+                and Python version directly in the terminal. No files are opened or modified.</p>
+        </div>
+        <div class="note">
+            <div class="note-title">📜 Version History</div>
+            <p>To view a full list of changes across all releases, see the
+                <a href="release-notes.html">Release Notes</a> page.</p>
+        </div>
+
+        <h2>Related Commands</h2>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="release-notes.html">Release Notes</a></li>
+        </ul>
+    </main>
+    <script src="../script.js"></script>
+</body>
+
+</html>

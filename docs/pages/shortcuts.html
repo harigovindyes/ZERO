@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO — Keyboard Shortcuts</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="top-bar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <span class="top-bar-version" style="font-weight: 600;">ZERO v0.6.1</span>
+    </div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="sidebar-title">ZERO</div>
+                <div class="sidebar-version">v0.6.1</div>
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+        </div>
+        <nav class="sidebar-nav"></nav>
+    </aside>
+    <main class="main-content">
+        <h1>Keyboard Shortcuts</h1>
+
+        <h2>Description</h2>
+        <p>ZERO provides global keyboard shortcuts for quick access from anywhere in Windows.</p>
+
+        <h2>Global Hotkeys</h2>
+
+        <div class="command-block">
+            <h3>Summon ZERO</h3>
+            <div class="syntax">Ctrl + Space</div>
+            <p>Brings the ZERO terminal window to the front from any application.</p>
+        </div>
+
+        <h2>Notes</h2>
+        <div class="note">
+            <div class="note-title">⌨️ Background Listener</div>
+            <p>ZERO runs a background hotkey listener when started. The hotkey works even when the ZERO window is
+                minimized or hidden behind other windows.</p>
+        </div>
+        <div class="note">
+            <div class="note-title">🔒 Single Instance</div>
+            <p>ZERO enforces a single instance. If ZERO is already running, launching it again will bring the existing
+                window to the front instead of creating a duplicate.</p>
+        </div>
+
+        <h2>Related Commands</h2>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="release-notes.html">Release Notes</a></li>
+        </ul>
+    </main>
+    <script src="../script.js"></script>
+</body>
+
+</html>

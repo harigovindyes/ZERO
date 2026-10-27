@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO — Find</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="top-bar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <span class="top-bar-version" style="font-weight: 600;">ZERO v0.6.1</span>
+    </div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="sidebar-title">ZERO</div>
+                <div class="sidebar-version">v0.6.1</div>
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+        </div>
+        <nav class="sidebar-nav"></nav>
+    </aside>
+    <main class="main-content">
+        <h1>Find</h1>
+
+        <h2>Description</h2>
+        <p>Searches for files, folders, and applications by name and displays all matching results in relevance order.
+            The <code>find</code> command never opens, launches, or modifies anything — it is a pure search
+            and display command.</p>
+
+        <h2>Syntax</h2>
+        <div class="command-block">
+            <div class="syntax">find &lt;query&gt;</div>
+            <div class="syntax">find &lt;folder|file|app&gt; &lt;query&gt;</div>
+            <div class="syntax">find &lt;file-type&gt; &lt;query&gt;</div>
+        </div>
+
+        <h2>Examples</h2>
+        <div class="command-block">
+            <div class="example">🔍 find report</div>
+            <div class="example">🔍 find folder 99</div>
+            <div class="example">🔍 find file report</div>
+            <div class="example">🔍 find app chrome</div>
+            <div class="example">🔍 find photo sunset</div>
+            <div class="example">🔍 find pdf assignment</div>
+            <div class="example">🔍 find music believer</div>
+            <div class="example">🔍 find chrome</div>
+        </div>
+
+        <h2>Supported Inputs</h2>
+        <ul>
+            <li>Any file or folder name (exact or partial)</li>
+            <li>Application name (exact or partial)</li>
+            <li><code>folder, file, app</code> filters to restrict search to one built-in result type</li>
+            <li><code>photo, video, music, pdf, document, spreadsheet, presentation, archive, code</code> keywords to
+                restrict search to a specific file type</li>
+            <li><code>show more</code> — paginate through results when many matches are found</li>
+        </ul>
+
+        <h2>Result Format</h2>
+        <p>Each result displays:</p>
+        <ul>
+            <li><strong>Name</strong> — the file, folder, or application name</li>
+            <li><strong>Type</strong> — indicated by icon: 🚀 application, 📁 folder, 📄 file</li>
+            <li><strong>Location</strong> — path relative to the user home directory</li>
+        </ul>
+
+        <h2>Notes</h2>
+        <div class="note">
+            <div class="note-title">🔍 Search Only</div>
+            <p>The <code>find</code> command is read-only. It will never open, launch, rename, copy, move,
+                or delete any item. Use <code>open</code> to open a result.</p>
+        </div>
+        <div class="note">
+            <div class="note-title">📋 Search Order</div>
+            <p>Results are ranked by relevance so the most useful matches appear first:</p>
+            <ol>
+                <li>Exact filename or folder-name matches</li>
+                <li>Names starting with the search query</li>
+                <li>Whole-word matches within the filename</li>
+                <li>Partial filename matches</li>
+                <li>Path-only matches (the query appears in a parent folder, not the filename itself)</li>
+                <li>Weak substring matches</li>
+            </ol>
+            <p>Noisy filenames — such as screenshots with timestamps, GUIDs, hex hashes, and cache
+                or temp files — are automatically pushed to the bottom of the results.
+                Applications are shown above file and folder results.</p>
+        </div>
+        <div class="note">
+            <div class="note-title">📄 Many Results</div>
+            <p>When more than 15 results are found, the first 15 are displayed. Type
+                <code>show more</code> to page through the remaining results.
+            </p>
+        </div>
+
+        <h2>Related Commands</h2>
+        <ul>
+            <li><a href="open.html">Open</a></li>
+            <li><a href="rename.html">Rename</a></li>
+            <li><a href="delete.html">Delete</a></li>
+        </ul>
+    </main>
+    <script src="../script.js"></script>
+</body>
+
+</html>

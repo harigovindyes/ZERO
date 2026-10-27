@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--
+    _template.html — ZERO Documentation Page Template
+    ===================================================
+    Use this file as the starting point for every new command page.
+
+    Instructions:
+    1. Copy this file to docs/pages/<command-name>.html
+    2. Replace every {{PLACEHOLDER}} with the correct values.
+    3. Add this command to the NAV_ITEMS array in docs/script.js.
+    4. Link this page from docs/index.html if it is a major feature.
+
+    Sections required on every command page:
+      - Description   : What the command does.
+      - Syntax        : The exact command syntax.
+      - Examples      : Real example inputs the user can type.
+      - Notes         : Important behaviours, warnings, or caveats.
+      - Related       : Links to related command pages.
+
+    Do NOT change:
+      - The <head> structure (charset, viewport, title format, stylesheet link)
+      - The sidebar-overlay, top-bar, sidebar, or script tag structure
+      - The class names used for layout (these are defined in style.css)
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO — {{COMMAND_TITLE}}</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <!-- Mobile sidebar overlay (do not remove) -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Mobile top bar — version is updated by script.js initVersionBadge() -->
+    <div class="top-bar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <span class="top-bar-version" style="font-weight: 600;">ZERO</span>
+    </div>
+
+    <!-- Sidebar — nav is built by script.js buildSidebar() -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="sidebar-title">ZERO</div>
+                <div class="sidebar-version"></div><!-- filled by initVersionBadge() -->
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+        </div>
+        <nav class="sidebar-nav"></nav><!-- filled by buildSidebar() -->
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+        <h1>{{COMMAND_TITLE}}</h1>
+
+        <!-- ── Description ─────────────────────────────────────── -->
+        <h2>Description</h2>
+        <p>{{DESCRIPTION}}</p>
+
+        <!-- ── Syntax ──────────────────────────────────────────── -->
+        <h2>Syntax</h2>
+        <div class="command-block">
+            <div class="syntax">{{COMMAND}} &lt;arg&gt;</div>
+            <!-- Add more .syntax lines here if there are multiple forms -->
+        </div>
+
+        <!-- ── Examples ────────────────────────────────────────── -->
+        <h2>Examples</h2>
+        <div class="command-block">
+            <div class="example">✓ {{COMMAND}} example-one</div>
+            <div class="example">✓ {{COMMAND}} example-two</div>
+            <!-- Add more .example lines here -->
+        </div>
+
+        <!-- ── Supported Inputs (optional but recommended) ───────
+             Remove this section if the command takes no arguments. -->
+        <h2>Supported Inputs</h2>
+        <ul>
+            <li>{{INPUT_TYPE_1}}</li>
+            <li><code>cancel</code> — abort the operation</li>
+            <!-- Add more list items as needed -->
+        </ul>
+
+        <!-- ── Notes ───────────────────────────────────────────── -->
+        <h2>Notes</h2>
+        <div class="note">
+            <div class="note-title">{{NOTE_ICON}} {{NOTE_TITLE}}</div>
+            <p>{{NOTE_BODY}}</p>
+        </div>
+        <!-- Add more .note divs as needed -->
+
+        <!-- ── Related Commands ────────────────────────────────── -->
+        <h2>Related Commands</h2>
+        <ul>
+            <li><a href="open.html">Open</a></li>
+            <!-- Add or replace with the most relevant command pages -->
+        </ul>
+    </main>
+
+    <!-- Script must be loaded at the end of body (do not move) -->
+    <script src="../script.js"></script>
+</body>
+
+</html>
