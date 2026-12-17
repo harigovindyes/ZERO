@@ -6,3 +6,4 @@ PyAudio
 httpx
 ollama
 psutil
+tavily-python

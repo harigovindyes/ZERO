@@ -30,7 +30,8 @@ def help_command():
     """Opens the ZERO documentation in the default browser."""
     print("Opening ZERO Help...")
     print()
-    docs_path = Path(__file__).parent / "docs" / "index.html"
+    from core.runtime_paths import resource_path
+    docs_path = resource_path("docs", "index.html")
     if docs_path.exists():
         try:
             webbrowser.open(docs_path.absolute().as_uri())

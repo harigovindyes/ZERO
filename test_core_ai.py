@@ -88,6 +88,40 @@ class TestSafetySystem(unittest.TestCase):
         self.assertTrue(requires_confirmation("file_delete", SafetyLevel.MODIFYING))
 
 
+class TestConfirmationFlow(unittest.TestCase):
+    def test_confirm_then_yes_executes_pending_action(self):
+        registry = ToolRegistry()
+        destructive = MockDestructiveTool()
+        registry.register(destructive)
+        agent = Agent(registry=registry, ctx=ContextManager())
+
+        first = agent._execute_tool_chain(
+            [{"tool_name": "mock_destroy", "params": {}}],
+            Intent(action="mock_destroy", raw_input="destroy it"),
+        )
+        self.assertEqual(first.special, "confirm")
+        self.assertIsNotNone(agent.pending_confirmation)
+
+        result = agent.process_input("yes")
+        self.assertEqual(result.message, "Destroyed.")
+        self.assertIsNone(agent.pending_confirmation)
+
+    def test_confirm_then_no_cancels_without_execution(self):
+        registry = ToolRegistry()
+        destructive = MockDestructiveTool()
+        registry.register(destructive)
+        agent = Agent(registry=registry, ctx=ContextManager())
+
+        agent.pending_confirmation = {
+            "tool_name": "mock_destroy",
+            "params": {},
+            "expires": 9999999999.0,
+        }
+        result = agent.process_input("no")
+        self.assertEqual(result.message, "Action cancelled.")
+        self.assertIsNone(agent.pending_confirmation)
+
+
 class TestMemorySystem(unittest.TestCase):
     def setUp(self):
         # Use a fresh context manager for testing

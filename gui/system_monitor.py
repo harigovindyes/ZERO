@@ -6,15 +6,16 @@ the Ollama provider's health check. Polling is intentional and modest
 (default 3 s) so it never impacts inference performance.
 
 All collected data is available via the ``latest`` property as a dict.
-Subscribers register a callback with ``subscribe()``; the monitor calls
-them on the Tk event loop via ``root.after(0, ...)`` so widget updates
-are thread-safe.
+Subscribers register a callback with ``subscribe()``; the worker queues
+snapshots while a timer created on the Tk thread delivers them, keeping all
+widget updates on the main thread.
 
 The monitor stops cleanly on ``stop()`` — no threads are leaked.
 """
 
 from __future__ import annotations
 
+import queue
 import threading
 import time
 from typing import Callable, Dict, Any, Optional
@@ -25,6 +26,8 @@ try:
 except ImportError:
     _PSUTIL_OK = False
 
+from logger import logger
+
 
 class SystemMonitor:
     """
@@ -32,7 +35,7 @@ class SystemMonitor:
 
     Parameters
     ----------
-    tk_root      : Tkinter root window (used for safe cross-thread callbacks).
+    tk_root      : Tkinter root window (used to schedule main-thread callbacks).
     poll_interval: Seconds between polls (default 3).
     """
 
@@ -41,8 +44,10 @@ class SystemMonitor:
         self._interval = max(1.0, float(poll_interval))
         self._callbacks: list[Callable[[Dict[str, Any]], None]] = []
         self._latest: Dict[str, Any] = self._empty_metrics()
+        self._pending: queue.Queue[Dict[str, Any]] = queue.Queue()
         self._stop_event = threading.Event()
         self._thread: Optional[threading.Thread] = None
+        self._after_id: Optional[str] = None
 
     # ------------------------------------------------------------------
     # Public API
@@ -67,12 +72,42 @@ class SystemMonitor:
             daemon=True,
         )
         self._thread.start()
+        self._schedule_drain()
 
     def stop(self) -> None:
         """Signal the polling thread to stop and wait for it."""
         self._stop_event.set()
+        if self._after_id is not None:
+            try:
+                self._root.after_cancel(self._after_id)
+            except Exception:
+                logger.debug("SystemMonitor: unable to cancel pending UI poll.")
+            self._after_id = None
         if self._thread:
             self._thread.join(timeout=5.0)
+
+    def _schedule_drain(self) -> None:
+        if self._stop_event.is_set() or self._after_id is not None:
+            return
+        try:
+            self._after_id = self._root.after(250, self._drain_pending)
+        except Exception:
+            logger.exception("SystemMonitor: failed to schedule metrics on the Tk thread.")
+
+    def _drain_pending(self) -> None:
+        self._after_id = None
+        while True:
+            try:
+                snapshot = self._pending.get_nowait()
+            except queue.Empty:
+                break
+            for callback in list(self._callbacks):
+                try:
+                    callback(dict(snapshot))
+                except Exception:
+                    logger.exception("SystemMonitor: subscriber callback failed.")
+            self._pending.task_done()
+        self._schedule_drain()
 
     # ------------------------------------------------------------------
     # Internal helpers
@@ -147,13 +182,7 @@ class SystemMonitor:
             try:
                 metrics = self._collect()
                 self._latest = metrics
-                # Deliver to subscribers on the Tk main thread
-                snapshot = dict(metrics)
-                for cb in list(self._callbacks):
-                    try:
-                        self._root.after(0, lambda c=cb, s=snapshot: c(s))
-                    except Exception:
-                        pass
+                self._pending.put(dict(metrics))
             except Exception:
                 pass  # never crash the monitor thread
             self._stop_event.wait(self._interval)

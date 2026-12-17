@@ -17,11 +17,29 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional
+from core.runtime_paths import appdata_dir, migrate_legacy_user_data
+
+
+def _atomic_json_write(path: Path, data: Any) -> None:
+    """Write JSON through a same-directory temp file and atomic replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp_path = path.with_suffix(path.suffix + ".tmp")
+    try:
+        with open(temp_path, "w", encoding="utf-8") as handle:
+            json.dump(data, handle, indent=2, ensure_ascii=False)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_path, path)
+    finally:
+        try:
+            temp_path.unlink(missing_ok=True)
+        except OSError:
+            pass
 
 
 def _get_memory_dir() -> Path:
-    appdata = os.environ.get("APPDATA", str(Path.home() / "AppData" / "Roaming"))
-    mem_dir = Path(appdata) / "ZERO" / "memory"
+    migrate_legacy_user_data()
+    mem_dir = appdata_dir() / "memory"
     mem_dir.mkdir(parents=True, exist_ok=True)
     return mem_dir
 
@@ -38,6 +56,8 @@ class ConversationTurn:
     timestamp: float = field(default_factory=time.time)
     tool_calls: list[dict] = field(default_factory=list)
     tool_results: list[dict] = field(default_factory=list)
+    sources: list[dict] = field(default_factory=list)
+    sources_requested: bool = False
 
     def to_dict(self) -> dict:
         return {
@@ -46,29 +66,38 @@ class ConversationTurn:
             "timestamp": self.timestamp,
             "tool_calls": self.tool_calls,
             "tool_results": self.tool_results,
+            "sources": self.sources,
+            "sources_requested": self.sources_requested,
         }
 
 
 class ConversationContext:
     """Manages the current conversation history with a bounded window."""
 
-    def __init__(self, max_turns: int = 50):
+    def __init__(self, max_turns: int = 50, path: Optional[Path] = None):
         self.max_turns = max_turns
+        self._path = path
         self.turns: list[ConversationTurn] = []
+        self.load()
 
     def add_turn(self, role: str, content: str,
                  tool_calls: list[dict] | None = None,
-                 tool_results: list[dict] | None = None) -> None:
+                 tool_results: list[dict] | None = None,
+                 sources: list[dict] | None = None,
+                 sources_requested: bool = False) -> None:
         turn = ConversationTurn(
             role=role,
             content=content,
             tool_calls=tool_calls or [],
             tool_results=tool_results or [],
+            sources=sources or [],
+            sources_requested=sources_requested,
         )
         self.turns.append(turn)
         # Trim to max
         if len(self.turns) > self.max_turns:
             self.turns = self.turns[-self.max_turns:]
+        self.save()
 
     def get_recent(self, max_turns: int) -> list[ConversationTurn]:
         """Returns at most *max_turns* most recent turns (never more)."""
@@ -84,6 +113,29 @@ class ConversationContext:
 
     def clear(self) -> None:
         self.turns.clear()
+        self.save()
+
+    def load(self) -> None:
+        if self._path is None or not self._path.exists():
+            return
+        try:
+            with open(self._path, "r", encoding="utf-8") as handle:
+                data = json.load(handle)
+            if isinstance(data, list):
+                self.turns = [
+                    ConversationTurn(**turn) for turn in data
+                    if isinstance(turn, dict) and turn.get("role") in ("user", "assistant")
+                ][-self.max_turns:]
+        except (json.JSONDecodeError, OSError, TypeError):
+            self.turns = []
+
+    def save(self) -> None:
+        if self._path is None:
+            return
+        try:
+            _atomic_json_write(self._path, [turn.to_dict() for turn in self.turns])
+        except OSError:
+            pass
 
     @property
     def last_user_message(self) -> str | None:
@@ -188,15 +240,15 @@ class UserPreferences:
     def load(self) -> None:
         if self._path.exists():
             try:
-                with open(self._path, "r", encoding="utf-8") as f:
-                    self._data = json.load(f)
-            except (json.JSONDecodeError, OSError):
+                with open(self._path, "r", encoding="utf-8") as handle:
+                    loaded = json.load(handle)
+                self._data = loaded if isinstance(loaded, dict) else {}
+            except (json.JSONDecodeError, OSError, TypeError):
                 self._data = {}
 
     def save(self) -> None:
         try:
-            with open(self._path, "w", encoding="utf-8") as f:
-                json.dump(self._data, f, indent=2, ensure_ascii=False)
+            _atomic_json_write(self._path, self._data)
         except OSError:
             pass
 
@@ -256,8 +308,7 @@ class LongTermMemory:
 
     def save(self) -> None:
         try:
-            with open(self._path, "w", encoding="utf-8") as f:
-                json.dump([e.to_dict() for e in self._entries], f, indent=2)
+            _atomic_json_write(self._path, [e.to_dict() for e in self._entries])
         except OSError:
             pass
 
@@ -301,7 +352,7 @@ class LongTermMemory:
 class ContextManager:
     """Unified access to all context layers."""
 
-    def __init__(self):
+    def __init__(self, persist_conversation: bool = False):
         # Stored history is bounded by memory.max_conversation_turns; the number
         # of turns actually sent to the model is bounded separately by
         # context.max_turns (see core.llm.build_prompt_messages).
@@ -310,7 +361,13 @@ class ContextManager:
             stored_turns = int(config.get("memory.max_conversation_turns", 50) or 50)
         except Exception:
             stored_turns = 50
-        self.conversation = ConversationContext(max_turns=max(2, stored_turns))
+        conversation_path = (
+            _get_memory_dir() / "conversation.json"
+            if persist_conversation else None
+        )
+        self.conversation = ConversationContext(
+            max_turns=max(2, stored_turns), path=conversation_path
+        )
         self.task = TaskState()
         self.session = SessionContext()
         self.preferences = UserPreferences()
@@ -338,4 +395,4 @@ class ContextManager:
 
 
 # Global singleton
-context_manager = ContextManager()
+context_manager = ContextManager(persist_conversation=True)

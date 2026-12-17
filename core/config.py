@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 from typing import Any
+from core.runtime_paths import appdata_dir, migrate_legacy_user_data
 
 # Default configuration values
 _DEFAULTS = {
@@ -63,6 +64,11 @@ _DEFAULTS = {
         "allow_permanent_delete": True,
         "allow_system_power": True,
     },
+    # Tavily Search API
+    "tavily": {
+        "api_key": "",         # Set via TAVILY_API_KEY env var or config; persisted here
+    },
+
     # MCP / Plugins
     "mcp": {
         "servers": [],         # List of {"name": ..., "command": ..., "args": [...], "env": {...}}
@@ -97,11 +103,9 @@ _DEFAULTS = {
 
 
 def _get_config_dir() -> Path:
-    """Returns the ZERO config directory in the user's app data."""
-    appdata = os.environ.get("APPDATA", str(Path.home() / "AppData" / "Roaming"))
-    config_dir = Path(appdata) / "ZERO"
-    config_dir.mkdir(parents=True, exist_ok=True)
-    return config_dir
+    """Return the ZERO configuration directory in per-user LocalAppData."""
+    migrate_legacy_user_data()
+    return appdata_dir()
 
 
 def _get_config_path() -> Path:

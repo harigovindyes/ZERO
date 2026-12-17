@@ -1,6 +1,11 @@
 from logger import (log_startup, log_shutdown, log_command, log_error,
                     log_exception, log_path, logger)
-from terminal import display_welcome_banner, get_user_input, clear_screen
+from terminal import (
+    display_welcome_banner, get_user_input, clear_screen,
+    Spinner, C_BOLD, C_CYAN, C_DIM, C_GREEN, C_YELLOW, C_RED, C_BLUE,
+    C_MAG, C_RESET, C_WHITE, success, warning, error, info,
+    box, kv, progress_bar, strip,
+)
 from parser import parse_command
 from executor import execute_command
 from window_manager import enforce_single_instance
@@ -9,7 +14,6 @@ from core.agent import agent
 from tools.registration import register_all_tools
 from core.config import config
 from core.voice import voice_manager
-from core.providers.local_voice import PyTTSx3Provider, SpeechRecognitionSTTProvider
 from core.perf import format_summary
 import traceback
 import sys
@@ -34,38 +38,7 @@ def configure_console():
             pass
 
 
-class Spinner:
-    def __init__(self):
-        self.running = False
-        self.message = "Thinking"
-        self.thread = None
-
-    def start(self):
-        self.running = True
-        self.thread = threading.Thread(target=self._spin)
-        self.thread.daemon = True
-        self.thread.start()
-
-    def stop(self):
-        self.running = False
-        if self.thread:
-            self.thread.join()
-        sys.stdout.write('\r' + ' ' * 60 + '\r')
-        sys.stdout.flush()
-
-    def update_message(self, msg):
-        self.message = msg
-        # Pad with spaces to clear previous longer messages
-        sys.stdout.write('\r' + ' ' * 60 + '\r')
-
-    def _spin(self):
-        chars = "|/-\\"
-        idx = 0
-        while self.running:
-            sys.stdout.write(f"\r{chars[idx]} {self.message}...")
-            sys.stdout.flush()
-            idx = (idx + 1) % len(chars)
-            time.sleep(0.1)
+# Spinner is imported from terminal.py (enhanced ANSI version)
 
 
 def finalize_agent_display(stream_state: dict, spinner: Spinner) -> None:
@@ -90,6 +63,28 @@ def finalize_agent_display(stream_state: dict, spinner: Spinner) -> None:
         sys.stdout.flush()
 
 
+def format_cli_response(response) -> str:
+    """Keep normal CLI answers clean and render sources only when requested."""
+    message = getattr(response, "message", "") or ""
+    sources = getattr(response, "sources", [])
+    if not getattr(response, "sources_requested", False) or not sources:
+        return message
+    from core.web_intelligence import format_sources_text
+    sources_text = format_sources_text(sources)
+    # Colour the source list header lines for readability
+    coloured = []
+    for line in sources_text.splitlines():
+        if line.strip().startswith(("Sources", "SOURCE", "Verified", "VERIFIED")):
+            coloured.append(f"{C_CYAN}{C_BOLD}{line}{C_RESET}")
+        elif line.strip().startswith(("-", "•", "[")):
+            coloured.append(f"{C_DIM}{line}{C_RESET}")
+        else:
+            coloured.append(line)
+    return f"{message}\n\n{C_CYAN}╔═ Verified sources ════════════════════════════════════╗{C_RESET}\n" + \
+           "\n".join(coloured) + \
+           f"\n{C_CYAN}╚═══════════════════════════════════════════════════════╝{C_RESET}".strip()
+
+
 def check_ollama_health():
     """
     Checks that Ollama and the configured model are available.
@@ -112,7 +107,7 @@ def check_ollama_health():
     if ok:
         logger.info("Ollama health check passed.")
     else:
-        print(f"\n[Warning] {message}\n")
+        print(f"\n{warning(message)}\n")
         logger.warning(f"Ollama health check failed: {message}")
     return ok, message
 
@@ -167,9 +162,11 @@ def main():
     # 6. Register tools for the agent
     register_all_tools()
 
-    # 7. Configure Voice
-    voice_manager.configure_stt(SpeechRecognitionSTTProvider())
-    voice_manager.configure_tts(PyTTSx3Provider())
+    # 7. Configure Voice; failures must not prevent the CLI from running.
+    from core.voice import configure_desktop_voice
+    _voice_ok, _voice_failures = configure_desktop_voice()
+    for failure in _voice_failures:
+        logger.warning("CLI: Voice initialization failed: %s", failure)
 
     # 8. Perform health check (fast; a missing Ollama never hangs the REPL)
     check_ollama_health()
@@ -222,7 +219,7 @@ def main():
                     if not stream_state["started"]:
                         stream_state["started"] = True
                         spinner.stop()
-                        sys.stdout.write("\nZERO:\n")
+                        sys.stdout.write(f"\n{C_CYAN}{C_BOLD}ZERO:{C_RESET}\n")
                         sys.stdout.flush()
                     sys.stdout.write(token)
                     sys.stdout.flush()
@@ -240,8 +237,8 @@ def main():
                 running = execute_command(response.data)
             elif response.special == "confirm":
                 # Ask user for confirmation
-                print(f"\n{response.message}")
-                confirm = input("Proceed? (y/N): ").strip().lower()
+                print(f"\n{C_YELLOW}{response.message}{C_RESET}")
+                confirm = input(f"{C_YELLOW}Proceed? (y/N): {C_RESET}").strip().lower()
                 if confirm == 'y':
                     # Continue execution of the intended tool
                     tool_name = response.data["tool_name"]
@@ -249,9 +246,9 @@ def main():
                     from core.tools import tool_registry
                     exec_result = tool_registry.execute_tool(tool_name, params)
                     if not exec_result.success:
-                        print(f"\nError: {exec_result.error or exec_result.message}\n")
+                        print(f"\n{error(exec_result.error or exec_result.message)}\n")
                 else:
-                    print("\nAction cancelled.\n")
+                    print(f"\n{C_YELLOW}Action cancelled.{C_RESET}\n")
                 running = response.should_continue
             else:
                 # Handle standard built-in commands intercepted by the agent
@@ -272,7 +269,8 @@ def main():
                         from commands import show_more_command
                         show_more_command()
                     elif not stream_state["started"]:
-                        print(f"\n{response.message}\n")
+                        cli_message = format_cli_response(response)
+                        print(f"\n{C_WHITE}{cli_message}{C_RESET}\n")
                         # Speak if voice is enabled and it's a real message
                         if config.get("voice.tts_enabled", True):
                             voice_manager.speak(response.message)
@@ -295,8 +293,8 @@ def main():
             # request stage, traceback) goes to the log; the user sees the
             # exception type instead of an unhelpful generic message.
             path = log_exception(e, component="main", stage="repl_loop")
-            print(f"\nAn internal error occurred ({type(e).__name__}: {e}).")
-            print(f"Details were written to {path}\n")
+            print(f"\n{error(f'An internal error occurred ({type(e).__name__}: {e})')}")
+            print(f"{C_DIM}Details were written to {path}{C_RESET}\n")
 
     worker.shutdown(wait=False)
 

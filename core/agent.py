@@ -200,6 +200,14 @@ class IntentParser:
          'rename', {"_match_groups": [1, 2]}),
         (r'(?:delete|remove|rm)\s+(.+)', 'delete', {"_match_group": 1}),
 
+        # Web / Weather / URLs (must precede generic open/find/info file patterns)
+        (r'(?:what(?:\'s|\s+is)\s+(?:the\s+)?)?(?:weather|forecast|temperature)(?:\s+(?:in|for|at)\s+(.+?))?[?.!]*$',
+         'get_weather', {"_match_group": 1}),
+        (r'(?:web\s+search|search\s+(?:the\s+)?(?:web|internet|online)|google)\s+(?:for\s+)?(.+)',
+         'web_search', {"_match_group": 1}),
+        (r'(?:read|open|fetch|summarize|check)\s+(https?://\S+)',
+         'read_webpage', {"_match_group": 1}),
+
         # Open
         (r'open\s+(.+)', 'open', {"_match_group": 1}),
 
@@ -207,8 +215,8 @@ class IntentParser:
         (r'(?:find|search\s+for|look\s+for|search|locate|where\s+is)\s+(.+)',
          'find', {"_match_group": 1}),
 
-        # Info
-        (r'(?:info(?:rmation)?\s+(?:about\s+|on\s+)?|what\s+is\s+(?:this\s+)?(?:file\s+)?|tell\s+me\s+about\s+)(.+)',
+        # Info (file/app info; general "what is <non-file>" questions route to LLM)
+        (r'(?:info(?:rmation)?\s+(?:about\s+|on\s+)?|what\s+is\s+this\s+(?:file|folder)\s+|tell\s+me\s+about\s+(?:the\s+file\s+)?)(.+)',
          'info', {"_match_group": 1}),
 
         # Memory / Remember
@@ -291,6 +299,7 @@ class Agent:
         self.ctx = ctx or context_manager
         self.parser = IntentParser()
         self._llm_provider = None  # Set when AI is configured
+        self.pending_confirmation: dict | None = None
 
     # ------------------------------------------------------------------ #
     # Main entry point                                                     #
@@ -312,6 +321,14 @@ class Agent:
         # Record in conversation context
         self.ctx.conversation.add_turn("user", raw_input)
         self.ctx.session.record_command()
+
+        # Resolve an explicit confirmation before parsing as ordinary LLM text.
+        confirmation = self._resolve_confirmation(raw_input)
+        if confirmation is not None:
+            self.ctx.conversation.add_turn("assistant", confirmation.message,
+                                            tool_calls=confirmation.tool_calls,
+                                            tool_results=confirmation.tool_results)
+            return confirmation
 
         # Parse intent
         with trace.stage("parse"):
@@ -337,17 +354,70 @@ class Agent:
             )
         trace.add("route", time.perf_counter() - begin)
 
+        if response.special == "confirm" and response.data:
+            self.pending_confirmation = {
+                "tool_name": response.data.get("tool_name", ""),
+                "params": response.data.get("params", {}),
+                "expires": time.monotonic() + 120.0,
+            }
+
         # Record response
         self.ctx.conversation.add_turn(
             "assistant",
             response.message,
             tool_calls=response.tool_calls,
             tool_results=response.tool_results,
+            sources=response.sources,
+            sources_requested=response.sources_requested,
         )
 
         response.perf = trace
         trace.log()
         return response
+
+    def _resolve_confirmation(self, raw_input: str) -> AgentResponse | None:
+        """Approve or cancel the one currently pending destructive action."""
+        if self.pending_confirmation is None:
+            return None
+
+        pending = self.pending_confirmation
+        answer = (raw_input or "").strip().lower()
+        if answer not in ("yes", "y", "confirm", "cancel", "no", "n"):
+            return AgentResponse(
+                message="Please respond `yes` to confirm or `no` to cancel the pending action.",
+                should_continue=True,
+                special="confirm",
+                data=pending,
+            )
+
+        self.pending_confirmation = None
+        if time.monotonic() > pending["expires"]:
+            return AgentResponse(
+                message="The confirmation expired. Please request the action again.",
+                should_continue=True,
+            )
+        if answer in ("cancel", "no", "n"):
+            return AgentResponse(message="Action cancelled.", should_continue=True)
+
+        tool_name = pending["tool_name"]
+        params = pending["params"]
+        tool = self.registry.get(tool_name)
+        if not tool:
+            return AgentResponse(message=f'Capability "{tool_name}" is not available.', should_continue=True)
+
+        self.ctx.session.record_tool_invocation()
+        result = self.registry.execute_tool(tool_name, params)
+        if result.success:
+            message = result.message or "Action completed."
+        else:
+            message = result.message or result.error or "Action could not be completed."
+        return AgentResponse(
+            message=message,
+            should_continue=True,
+            data=result.data,
+            tool_calls=[{"name": tool_name, "arguments": params}],
+            tool_results=[result.to_dict()],
+        )
 
     # ------------------------------------------------------------------ #
     # Intent routing                                                       #
@@ -373,6 +443,11 @@ class Agent:
             return AgentResponse(message="__REFRESH__", should_continue=True, special="refresh_apps")
         if action == "show_more":
             return AgentResponse(message="__SHOW_MORE__", should_continue=True, special="show_more")
+
+        # Explicit web searches must use the evidence-grounded research path,
+        # rather than returning unverified provider snippets as the final answer.
+        if action == "web_search":
+            return self._handle_with_llm(intent, status_callback, on_token)
 
         # Map intents to tool names
         tool_mapping = self._get_tool_mapping(intent)
@@ -445,6 +520,23 @@ class Agent:
             tool = self.registry.get(tool_name)
             if tool:
                 return [{"tool_name": tool_name, "params": entities}]
+            return None
+
+        if action == "get_weather":
+            if self.registry.get("get_weather"):
+                city = (entities.get("target") or "").strip()
+                params = {"city": city} if city else {}
+                return [{"tool_name": "get_weather", "params": params}]
+            return None
+        if action == "web_search":
+            if self.registry.get("web_search"):
+                query = (entities.get("target") or "").strip().rstrip("?.!")
+                return [{"tool_name": "web_search", "params": {"query": query}}]
+            return None
+        if action == "read_webpage":
+            if self.registry.get("read_webpage"):
+                url = (entities.get("target") or "").strip().rstrip(".,;)")
+                return [{"tool_name": "read_webpage", "params": {"url": url}}]
             return None
 
         # File operations that need search resolution first
@@ -580,6 +672,11 @@ class Agent:
             # Safety check
             if requires_confirmation(tool_name, tool.safety_level, params):
                 prompt = format_confirmation_prompt(tool_name, params, tool.description)
+                self.pending_confirmation = {
+                    "tool_name": tool_name,
+                    "params": dict(params),
+                    "expires": time.monotonic() + 120.0,
+                }
                 return AgentResponse(
                     message=prompt,
                     should_continue=True,
@@ -661,7 +758,8 @@ class AgentResponse:
     def __init__(self, message: str, should_continue: bool = True,
                  silent: bool = False, special: str = "",
                  data: Any = None, tool_calls: list[dict] = None, tool_results: list[dict] = None,
-                 streamed: bool = False, perf=None):
+                 streamed: bool = False, perf=None,
+                 sources: list[dict] | None = None, sources_requested: bool = False):
         self.message = message
         self.should_continue = should_continue
         self.silent = silent       # Don't print anything
@@ -671,6 +769,8 @@ class AgentResponse:
         self.tool_results = tool_results or []
         self.streamed = streamed   # True when message was already streamed to the caller
         self.perf = perf           # Optional PerfTrace for this request
+        self.sources = sources or []
+        self.sources_requested = sources_requested
 
 
 

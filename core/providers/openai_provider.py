@@ -33,13 +33,22 @@ class OpenAIProvider(LLMProvider):
         for s in schemas:
             props = {}
             required = []
-            for p in s["parameters"]:
-                props[p["name"]] = {
-                    "type": p["type"],
-                    "description": p["description"]
-                }
-                if p.get("required", False):
-                    required.append(p["name"])
+            params = s.get("parameters", {})
+            if isinstance(params, dict):
+                for pname, pdef in params.get("properties", {}).items():
+                    props[pname] = {
+                        "type": pdef.get("type", "string"),
+                        "description": pdef.get("description", ""),
+                    }
+                required = list(params.get("required", []))
+            elif isinstance(params, list):
+                for p in params:
+                    props[p["name"]] = {
+                        "type": p["type"],
+                        "description": p["description"]
+                    }
+                    if p.get("required", False):
+                        required.append(p["name"])
             
             tools.append({
                 "type": "function",
@@ -100,7 +109,23 @@ class OpenAIProvider(LLMProvider):
                 # We will handle one tool call for this test (can be expanded to parallel)
                 tool_call = message.tool_calls[0]
                 tool_name = tool_call.function.name
-                tool_args = json.loads(tool_call.function.arguments)
+                raw_args = tool_call.function.arguments
+                if raw_args is None:
+                    tool_args = {}
+                elif isinstance(raw_args, dict):
+                    tool_args = raw_args
+                elif isinstance(raw_args, str):
+                    raw_args = raw_args.strip()
+                    if not raw_args:
+                        tool_args = {}
+                    else:
+                        try:
+                            parsed = json.loads(raw_args)
+                            tool_args = parsed if isinstance(parsed, dict) else {}
+                        except (json.JSONDecodeError, ValueError):
+                            tool_args = {}
+                else:
+                    tool_args = {}
                 
                 logger.info(f"OpenAI: Selected tool '{tool_name}' with args {tool_args}")
                 

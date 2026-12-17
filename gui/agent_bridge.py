@@ -96,7 +96,7 @@ class AgentBridge:
             self._start_polling()
 
         def _safe(cb, *args, terminal: bool = False):
-            if cb is None:
+            if cb is None or self._stopped:
                 return
             if self._is_real_tk:
                 self._queue.put((cb, args, task_id if terminal else None))

@@ -21,6 +21,8 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from typing import Optional
 
+from core.runtime_paths import log_dir
+
 from version import VERSION
 
 
@@ -55,8 +57,8 @@ class _WindowsSafeRotatingFileHandler(RotatingFileHandler):
             # Another process holds the file open — skip this rollover.
             pass
 
-# Setup logs directory
-LOGS_DIR = Path("logs")
+# Setup logs directory in per-user LocalAppData for source and frozen runs.
+LOGS_DIR = log_dir()
 
 DEFAULT_MAX_BYTES = 10 * 1024 * 1024   # 10 MB
 DEFAULT_BACKUP_COUNT = 3

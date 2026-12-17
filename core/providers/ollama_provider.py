@@ -20,6 +20,7 @@ from core.llm import LLMProvider
 from core.agent import AgentResponse
 from core.tools import tool_registry, ToolResultStatus
 from core.config import config
+from core.safety import requires_confirmation, format_confirmation_prompt
 from logger import logger, log_exception
 
 
@@ -302,62 +303,86 @@ class OllamaProvider(LLMProvider):
                 # ---------------------------------------------------------------- #
                 # Tool-call round                                                   #
                 # ---------------------------------------------------------------- #
-                tool_call = msg.tool_calls[0]
-                tool_name: str = tool_call.function.name
-                # .arguments is already a dict in ollama SDK 0.6+
-                tool_args: Dict[str, Any] = tool_call.function.arguments or {}
-
-                call_key = (tool_name, json.dumps(tool_args, sort_keys=True, default=str))
-                if call_key in executed_calls:
-                    # The model repeated the identical call — do not run it twice.
-                    logger.warning(f"Ollama: duplicate tool call '{tool_name}' skipped.")
-                    o_messages.append(msg.model_dump())
-                    o_messages.append({
-                        "role": "tool",
-                        "content": (
-                            f"The tool '{tool_name}' was already called with these exact "
-                            "arguments. Its result is above. Answer the user using that "
-                            "result, or call a different tool."
-                        ),
-                    })
-                    continue
-
-                executed_calls.add(call_key)
-
-                if status_callback:
-                    status_callback(f"Running tool: {tool_name}...")
-
-                logger.info(f"Ollama: Selected tool '{tool_name}' with args {tool_args}")
-                all_tool_calls.append({"name": tool_name, "arguments": tool_args})
-
-                # Execute the tool through ZERO's registry
-                tool_result = tool_registry.execute_tool(tool_name, tool_args)
-                all_tool_results.append(tool_result.to_dict())
-
-                if tool_result.status == ToolResultStatus.SUCCESS:
-                    result_text = str(tool_result.data)
-                else:
-                    result_text = f"Tool error: {tool_result.message or tool_result.error}"
-
-                # Keep tool output small: large payloads make CPU inference slow.
-                max_result_chars = int(config.get("context.max_tool_result_chars", 1500) or 1500)
-                if len(result_text) > max_result_chars:
-                    result_text = (
-                        result_text[:max_result_chars]
-                        + f"...[truncated, {len(result_text) - max_result_chars} chars omitted]"
-                    )
-
-                logger.info(f"Ollama: Tool '{tool_name}' result length={len(result_text)}")
-
-                # Append the assistant message (with tool_calls) using model_dump()
-                # so the ollama client receives a plain dict it understands
                 o_messages.append(msg.model_dump())
 
-                # Append the tool result
-                o_messages.append({
-                    "role": "tool",
-                    "content": result_text,
-                })
+                for tool_call in msg.tool_calls:
+                    tool_name: str = tool_call.function.name
+                    raw_args = tool_call.function.arguments
+                    if raw_args is None:
+                        tool_args = {}
+                    elif isinstance(raw_args, dict):
+                        tool_args = raw_args
+                    elif isinstance(raw_args, str):
+                        raw_args = raw_args.strip()
+                        if not raw_args:
+                            tool_args = {}
+                        else:
+                            try:
+                                parsed = json.loads(raw_args)
+                                tool_args = parsed if isinstance(parsed, dict) else {}
+                            except (json.JSONDecodeError, ValueError):
+                                tool_args = {}
+                    else:
+                        tool_args = {}
+
+                    call_key = (tool_name, json.dumps(tool_args, sort_keys=True, default=str))
+                    if call_key in executed_calls:
+                        logger.warning(f"Ollama: duplicate tool call '{tool_name}' skipped.")
+                        o_messages.append({
+                            "role": "tool",
+                            "content": (
+                                f"The tool '{tool_name}' was already called with these exact "
+                                "arguments. Its result is above. Answer the user using that "
+                                "result, or call a different tool."
+                            ),
+                        })
+                        continue
+
+                    executed_calls.add(call_key)
+                    all_tool_calls.append({"name": tool_name, "arguments": tool_args})
+
+                    tool = tool_registry.get(tool_name)
+                    if tool is None:
+                        tool_result = tool_registry.execute_tool(tool_name, tool_args)
+                    elif requires_confirmation(tool_name, tool.safety_level, tool_args):
+                        prompt = format_confirmation_prompt(tool_name, tool_args, tool.description)
+                        all_tool_results.append({
+                            "status": "confirmation_needed",
+                            "tool_name": tool_name,
+                            "arguments": tool_args,
+                            "message": prompt,
+                        })
+                        return AgentResponse(
+                            message=prompt,
+                            should_continue=True,
+                            special="confirm",
+                            data={"tool_name": tool_name, "params": tool_args, "confirmation_prompt": prompt},
+                            tool_calls=all_tool_calls,
+                            tool_results=all_tool_results,
+                        )
+                    else:
+                        tool_result = tool_registry.execute_tool(tool_name, tool_args)
+
+                    all_tool_results.append(tool_result.to_dict())
+
+                    if status_callback:
+                        status_callback(f"Running tool: {tool_name}...")
+
+                    logger.info(f"Ollama: Selected tool '{tool_name}' with args {tool_args}")
+                    if tool_result.status == ToolResultStatus.SUCCESS:
+                        result_text = (tool_result.message or "").strip() or str(tool_result.data)
+                    else:
+                        result_text = f"Tool error: {tool_result.message or tool_result.error}"
+
+                    max_result_chars = int(config.get("context.max_tool_result_chars", 1500) or 1500)
+                    if len(result_text) > max_result_chars:
+                        result_text = (
+                            result_text[:max_result_chars]
+                            + f"...[truncated, {len(result_text) - max_result_chars} chars omitted]"
+                        )
+
+                    logger.info(f"Ollama: Tool '{tool_name}' result length={len(result_text)}")
+                    o_messages.append({"role": "tool", "content": result_text})
 
             # Exhausted tool rounds — ask for the final answer without tools.
             # This round cannot call tools, so it is safe to stream it.

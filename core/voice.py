@@ -64,3 +64,30 @@ class VoiceManager:
 
 # Global singleton
 voice_manager = VoiceManager()
+
+
+def configure_desktop_voice() -> tuple[bool, list[str]]:
+    """Configure local voice providers without allowing voice failures to stop ZERO."""
+    failures: list[str] = []
+    configured = 0
+    try:
+        from core.providers.local_voice import (
+            PyTTSx3Provider,
+            SpeechRecognitionSTTProvider,
+        )
+        try:
+            voice_manager.configure_stt(SpeechRecognitionSTTProvider())
+            configured += 1
+        except Exception as exc:
+            failures.append(f"speech recognition unavailable: {exc}")
+            logger.warning("Voice: SpeechRecognition initialization failed: %s", exc)
+        try:
+            voice_manager.configure_tts(PyTTSx3Provider())
+            configured += 1
+        except Exception as exc:
+            failures.append(f"text-to-speech unavailable: {exc}")
+            logger.warning("Voice: pyttsx3 initialization failed: %s", exc)
+    except Exception as exc:
+        failures.append(f"voice providers unavailable: {exc}")
+        logger.warning("Voice: local voice initialization failed: %s", exc)
+    return configured > 0, failures

@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Build and installer outputs
+build/
+dist/
+output/
+*.exe
+*.spec
+*.iss
+
+# Logs and local data
+logs/
+*.log
+debug.log
+scratchpad/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

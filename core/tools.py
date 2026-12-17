@@ -230,8 +230,22 @@ class ToolRegistry:
                 error=f"Tool '{name}' is currently disabled.",
             )
 
+        # Validate input shape first: a non-dict (e.g. a malformed LLM
+        # tool call) must produce a controlled error instead of crashing.
+        if not isinstance(params, dict):
+            return ToolResult(
+                status=ToolResultStatus.INVALID_ARGUMENT,
+                error=f"Tool '{name}' arguments must be a JSON object (dict), got {type(params).__name__}.",
+            )
+
         # Validate
-        is_valid, err = tool.validate(params)
+        try:
+            is_valid, err = tool.validate(params)
+        except Exception as e:
+            return ToolResult(
+                status=ToolResultStatus.INVALID_ARGUMENT,
+                error=f"Invalid arguments for '{name}': {type(e).__name__}: {e}",
+            )
         if not is_valid:
             return ToolResult(
                 status=ToolResultStatus.INVALID_ARGUMENT,

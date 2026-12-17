@@ -243,6 +243,30 @@ class TestSystemMonitor(unittest.TestCase):
         self.assertEqual(len(received), 1)
         self.assertIn("cpu_percent", received[0])
 
+    def test_subscriber_callback_runs_on_tk_main_thread(self):
+        if not TestChatPane._can_use_tk():
+            self.skipTest("No display available for tkinter tests.")
+        import tkinter as tk
+        from gui.system_monitor import SystemMonitor
+        root = tk.Tk()
+        root.withdraw()
+        monitor = SystemMonitor(root, poll_interval=1.0)
+        main_thread = threading.get_ident()
+        received = []
+        complete = threading.Event()
+        monitor.subscribe(lambda metrics: (received.append(threading.get_ident()), complete.set()))
+        try:
+            monitor.start()
+            deadline = time.monotonic() + 4
+            while not complete.is_set() and time.monotonic() < deadline:
+                root.update()
+                time.sleep(0.01)
+            self.assertTrue(complete.is_set(), "Timed out waiting for system metrics")
+            self.assertEqual(received, [main_thread])
+        finally:
+            monitor.stop()
+            root.destroy()
+
 
 # ===========================================================================
 # 9. ChatPane widget tests (requires display — skipped in headless)
@@ -295,6 +319,9 @@ class TestChatPane(unittest.TestCase):
             msg.append("Hello ")
             msg.append("world!")
             self.assertEqual(msg.get_text(), "Hello world!")
+            self.assertEqual(
+                msg._txt.get("1.0", "end-1c"), "Hello world!",
+            )
         finally:
             root.destroy()
 
@@ -313,6 +340,128 @@ class TestChatPane(unittest.TestCase):
             ai_msg.set_text("Final answer.")
             self.assertEqual(ai_msg.get_text(), "Final answer.")
             self.assertEqual(len(pane.get_all()), 1)
+        finally:
+            root.destroy()
+
+    def test_long_wrapped_paragraph_expands_height(self):
+        """Wrapped single-paragraph text must expand height beyond 1 line."""
+        import tkinter as tk
+        from gui.app import ChatPane
+        root = tk.Tk()
+        root.geometry("600x400")
+        root.withdraw()
+        try:
+            pane = ChatPane(root)
+            pane.pack(fill=tk.BOTH, expand=True)
+            root.update()
+            long_text = "word " * 120  # single logical line, wraps into multiple display lines
+            msg = pane.add_message("assistant", long_text.strip())
+            root.update()
+            msg.refresh_height()
+            self.assertGreater(int(msg._txt.cget("height")), 1)
+        finally:
+            root.destroy()
+
+    def test_minimize_width_ignored_and_restore_reflows(self):
+        """Minimized 1px configure events must not squish _win_id width."""
+        import tkinter as tk
+        from types import SimpleNamespace
+        from gui.app import ChatPane
+        root = tk.Tk()
+        root.geometry("600x400")
+        root.withdraw()
+        try:
+            pane = ChatPane(root)
+            pane.pack(fill=tk.BOTH, expand=True)
+            pane.add_message("assistant", "Hello world " * 20)
+            root.update()
+            pane._on_canvas_configure(SimpleNamespace(width=550))
+            self.assertEqual(pane._last_canvas_width, 550)
+            # Simulate minimize (width=1)
+            pane._on_canvas_configure(SimpleNamespace(width=1))
+            self.assertEqual(pane._last_canvas_width, 550)
+        finally:
+            root.destroy()
+
+    def test_chat_column_is_centered_and_capped_on_wide_windows(self):
+        import tkinter as tk
+        from types import SimpleNamespace
+        from gui.app import ChatPane
+
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            pane = ChatPane(root)
+            pane._on_canvas_configure(SimpleNamespace(width=1500))
+            self.assertEqual(
+                float(pane._canvas.itemcget(pane._win_id, "width")),
+                pane.MAX_CONTENT_WIDTH,
+            )
+            self.assertEqual(
+                pane._canvas.coords(pane._win_id)[0],
+                (1500 - pane.MAX_CONTENT_WIDTH) // 2,
+            )
+            pane._on_canvas_configure(SimpleNamespace(width=700))
+            self.assertEqual(
+                float(pane._canvas.itemcget(pane._win_id, "width")), 700,
+            )
+            self.assertEqual(pane._canvas.coords(pane._win_id)[0], 0)
+        finally:
+            root.destroy()
+
+    def test_mousewheel_bound_on_message_children_and_safe(self):
+        """Mousewheel events on message widgets return 'break' and do not crash."""
+        import tkinter as tk
+        from types import SimpleNamespace
+        from gui.app import ChatPane
+        root = tk.Tk()
+        root.geometry("600x400")
+        root.withdraw()
+        try:
+            pane = ChatPane(root)
+            pane.pack(fill=tk.BOTH, expand=True)
+            msg = pane.add_message("assistant", "Line\n" * 5)
+            root.update()
+            self.assertTrue(msg._txt.bind("<MouseWheel>"))
+            res = pane._on_mousewheel(SimpleNamespace(delta=-120))
+            self.assertEqual(res, "break")
+            res2 = pane._on_mousewheel(SimpleNamespace(delta=-30))
+            self.assertEqual(res2, "break")
+        finally:
+            root.destroy()
+
+    def test_scrollbar_uses_dark_thumb_only_when_content_overflows(self):
+        import tkinter as tk
+        from gui.app import C, ChatPane
+        root = tk.Tk()
+        root.geometry("600x400")
+        root.withdraw()
+        try:
+            pane = ChatPane(root)
+            pane.pack(fill=tk.BOTH, expand=True)
+            root.update()
+            pane._update_scrollbar("0.0", "1.0")
+            self.assertEqual(pane._scrollbar_canvas.find_withtag("scroll-thumb"), ())
+            pane._update_scrollbar("0.0", "0.5")
+            thumb = pane._scrollbar_canvas.find_withtag("scroll-thumb")
+            self.assertEqual(len(thumb), 1)
+            self.assertEqual(
+                pane._scrollbar_canvas.itemcget(thumb[0], "fill"), C["cyan_dim"],
+            )
+        finally:
+            root.destroy()
+
+    def test_remove_message_cleans_placeholder(self):
+        import tkinter as tk
+        from gui.app import ChatPane
+        root = tk.Tk()
+        root.withdraw()
+        try:
+            pane = ChatPane(root)
+            msg = pane.add_message("assistant", "")
+            self.assertEqual(len(pane.get_all()), 1)
+            pane.remove_message(msg)
+            self.assertEqual(len(pane.get_all()), 0)
         finally:
             root.destroy()
 
@@ -661,6 +810,292 @@ class TestExistingUnitTests(unittest.TestCase):
 
     def test_filetypes_unit_tests(self):
         self._run_module("test_filetypes")
+
+
+# ===========================================================================
+# 14. Landing and conversation states (requires display)
+# ===========================================================================
+
+class TestRedesignedGUIStates(unittest.TestCase):
+    @classmethod
+    def _can_use_tk(cls) -> bool:
+        try:
+            import tkinter as tk
+            root = tk.Tk()
+            root.withdraw()
+            root.destroy()
+            return True
+        except Exception:
+            return False
+
+    def setUp(self):
+        if not self._can_use_tk():
+            self.skipTest("No display available for tkinter tests.")
+        from gui.app import ZeroApp
+        self.app = ZeroApp()
+        self.app.withdraw()
+
+    def tearDown(self):
+        try:
+            self.app._on_close()
+        except Exception:
+            pass
+
+    def test_idle_starts_on_clean_landing_screen(self):
+        self.assertEqual(self.app._view_mode, "landing")
+        self.assertEqual(self.app._chat_pane.get_all(), [])
+        self.assertEqual(self.app._hero_frame.winfo_manager(), "grid")
+        self.assertEqual(self.app._conversation_frame.winfo_manager(), "")
+        self.assertEqual(self.app._hero_title.cget("text"), "Make room\nfor the big stuff.")
+        self.assertEqual(len(self.app._action_rows), 3)
+        self.assertEqual(self.app._sys_panel.winfo_manager(), "grid")
+
+    def test_sidebar_uses_rendered_vector_icons(self):
+        import tkinter as tk
+
+        self.assertEqual(set(self.app._nav._icons), {
+            "new_chat", "chat", "history", "status", "settings", "about",
+        })
+        for icon in self.app._nav._icons.values():
+            self.assertIsInstance(icon, tk.Canvas)
+            self.assertTrue(icon.find_all())
+
+    def test_quick_start_row_prefills_composer_without_sending(self):
+        self.app.deiconify()
+        self.app.update()
+        self.app._action_rows[0].event_generate("<Button-1>")
+        self.app.update()
+        self.assertEqual(self.app._composer.get_text(), "Find my recent documents")
+        self.assertFalse(self.app._composer._busy)
+        self.assertEqual(self.app._chat_pane.get_all(), [])
+
+    def test_system_quick_action_opens_live_monitor(self):
+        self.app.deiconify()
+        self.app.update()
+        self.app._action_rows[2].event_generate("<Button-1>")
+        self.app.update()
+        self.assertEqual(self.app._current_view, "status")
+        self.assertEqual(self.app._system_view.winfo_manager(), "grid")
+
+    def test_animated_core_has_orbits_satellites_and_pulse(self):
+        from unittest.mock import patch
+        with patch("gui.app._prefers_reduced_motion", return_value=False):
+            self.app._core.start()
+            try:
+                self.assertGreaterEqual(
+                    len(self.app._core.find_withtag("motion")), 8,
+                )
+            finally:
+                self.app._core.stop()
+
+    def test_activity_pulse_tracks_work_and_stops_when_hidden(self):
+        from unittest.mock import patch
+        from gui.app import STATE_IDLE, STATE_THINKING, STATE_TOOL
+
+        pulse = self.app._activity_pulse
+        with patch("gui.app._prefers_reduced_motion", return_value=False):
+            pulse.set_visible(True)
+            pulse.set_state(STATE_THINKING)
+            self.assertIsNotNone(pulse._after_id)
+            self.assertGreater(len(pulse.find_all()), 1)
+
+            pulse.set_state(STATE_TOOL)
+            self.assertIsNotNone(pulse._after_id)
+            pulse.set_visible(False)
+            self.assertIsNone(pulse._after_id)
+
+            pulse.set_visible(True)
+            pulse.set_state(STATE_IDLE)
+            self.assertIsNone(pulse._after_id)
+
+    def test_activity_pulse_respects_reduced_motion(self):
+        from unittest.mock import patch
+        from gui.app import STATE_THINKING
+
+        pulse = self.app._activity_pulse
+        with patch("gui.app._prefers_reduced_motion", return_value=True):
+            pulse.set_visible(True)
+            pulse.set_state(STATE_THINKING)
+        self.assertIsNone(pulse._after_id)
+        self.assertEqual(len(pulse.find_all()), 1)
+
+    def test_activity_motion_stops_when_app_is_hidden(self):
+        from unittest.mock import patch
+        from gui.app import STATE_IDLE, STATE_THINKING
+
+        self.app.deiconify()
+        self.app.update()
+        self.app._bridge.submit = lambda *args, **kwargs: True
+        with patch("gui.app._prefers_reduced_motion", return_value=False):
+            self.app._on_user_send("Working")
+            self.assertEqual(self.app._core._running, False)
+            self.assertIsNotNone(self.app._activity_pulse._after_id)
+
+            self.app.withdraw()
+            self.app.update()
+            self.assertIsNone(self.app._activity_pulse._after_id)
+            self.assertFalse(self.app._core._running)
+            self.app._reset_to_idle()
+
+    def test_first_message_switches_to_conversation_without_blocking(self):
+        self.app._bridge.submit = lambda *args, **kwargs: True
+        self.app._on_user_send("Hello ZERO")
+
+        self.assertEqual(self.app._view_mode, "conversation")
+        self.assertEqual(self.app._hero_frame.winfo_manager(), "")
+        self.assertEqual(self.app._conversation_frame.winfo_manager(), "grid")
+        self.assertEqual(
+            [message.get_text() for message in self.app._chat_pane.get_all()],
+            ["Hello ZERO", ""],
+        )
+        self.app._reset_to_idle()
+
+    def test_system_panel_marks_unavailable_battery_as_unavailable(self):
+        self.app._sys_panel.update_metrics({
+            "cpu_percent": 23,
+            "ram_percent": 61,
+            "battery_percent": None,
+            "battery_charging": None,
+        })
+
+        self.assertEqual(self.app._sys_panel._values["cpu"].get(), "23%")
+        self.assertEqual(self.app._sys_panel._values["ram"].get(), "61%")
+        self.assertEqual(self.app._sys_panel._values["battery"].get(), "N/A")
+        self.assertIsNone(self.app._sys_panel._percentages["battery"])
+
+    def test_system_monitor_view_formats_live_snapshot_values(self):
+        self.app._system_view.update_metrics({
+            "cpu_percent": 42,
+            "ram_percent": 62,
+            "ram_used_gb": 4.8,
+            "ram_total_gb": 7.7,
+            "battery_percent": 35,
+            "battery_charging": True,
+            "network_connected": True,
+            "ollama_ok": False,
+            "ollama_model": "qwen2.5:1.5b",
+        })
+
+        self.assertEqual(self.app._system_view._metric_values["cpu"].get(), "42%")
+        self.assertEqual(self.app._system_view._metric_values["ram"].get(), "62%")
+        self.assertEqual(
+            self.app._system_view._metric_details["ram"].get(),
+            "4.8 GB used · 2.9 GB available",
+        )
+        self.assertEqual(self.app._system_view._metric_details["battery"].get(), "Charging")
+        self.assertEqual(
+            self.app._system_view._signal_values["network"].get(), "INTERFACE UP",
+        )
+        self.assertTrue(self.app._system_view._updated_var.get().startswith("Updated "))
+
+    def test_system_monitor_view_distinguishes_offline_and_unavailable(self):
+        from core.config import config
+        provider = config.get("ai.provider")
+        try:
+            config.set("ai.provider", "ollama")
+            self.app._system_view.update_metrics({
+                "network_connected": False,
+                "ollama_ok": False,
+            })
+            self.assertEqual(
+                self.app._system_view._signal_values["network"].get(), "OFFLINE",
+            )
+            self.assertEqual(
+                self.app._system_view._signal_values["ollama"].get(), "OFFLINE",
+            )
+
+            self.app._system_view.update_metrics({})
+            self.assertEqual(self.app._system_view._metric_values["cpu"].get(), "—")
+            self.assertEqual(self.app._system_view._metric_values["battery"].get(), "N/A")
+            self.assertEqual(
+                self.app._system_view._signal_values["network"].get(), "UNAVAILABLE",
+            )
+        finally:
+            config.set("ai.provider", provider)
+
+    def test_history_search_and_open_rehydrates_saved_turns(self):
+        import tkinter as tk
+        from core.context import ConversationTurn, context_manager
+        sources = [{
+            "title": "Python documentation",
+            "domain": "docs.python.org",
+            "url": "https://docs.python.org/3/",
+            "published_date": "2026-03-04",
+            "support_note": "Retrieved webpage excerpt",
+        }]
+        turns = [
+            ConversationTurn("user", "Summarize the project changes", timestamp=1000),
+            ConversationTurn(
+                "assistant", "The saved project summary.", timestamp=1060,
+                sources=sources, sources_requested=True,
+            ),
+        ]
+        existing_turns = context_manager.conversation.turns
+        try:
+            context_manager.conversation.turns = turns
+            self.app._refresh_history_view()
+            self.app._history_view._search_var.set("saved project")
+            self.assertEqual(self.app._history_view._count_var.get(), "1 SAVED")
+            self.app._history_view._search_var.set("no matching message")
+            self.assertEqual(self.app._history_view._count_var.get(), "0 MATCHES")
+            self.app._history_view._search_var.set("")
+            open_button = next(
+                child for child in self.app._history_view._preview_card.winfo_children()
+                if isinstance(child, tk.Button)
+            )
+            open_button.invoke()
+
+            self.assertEqual(self.app._view_mode, "conversation")
+            self.assertEqual(
+                [message.get_text() for message in self.app._chat_pane.get_all()],
+                ["Summarize the project changes", "The saved project summary."],
+            )
+            assistant_message = self.app._chat_pane.get_all()[1]
+            self.assertEqual(assistant_message._sources, sources)
+            self.assertTrue(assistant_message._sources_expanded)
+            self.assertEqual(assistant_message._sources_details.winfo_manager(), "pack")
+        finally:
+            context_manager.conversation.turns = existing_turns
+
+    def test_source_disclosure_is_hidden_until_verified_sources_are_attached(self):
+        message = self.app._chat_pane.add_message("assistant", "The answer is ready.")
+        self.assertEqual(message._sources_host.winfo_manager(), "")
+
+        message.set_sources([{
+            "title": "Unsafe link",
+            "url": "javascript:alert(1)",
+        }])
+        self.assertEqual(message._sources_host.winfo_manager(), "")
+
+        message.set_sources([{
+            "title": "Python documentation",
+            "domain": "docs.python.org",
+            "url": "https://docs.python.org/3/",
+            "support_note": "Retrieved webpage excerpt",
+        }])
+        self.assertEqual(message._sources_host.winfo_manager(), "pack")
+        self.assertEqual(message._sources_toggle.cget("text"), "View sources")
+        message._sources_toggle.invoke()
+        self.assertEqual(message._sources_toggle.cget("text"), "Hide sources")
+        self.assertEqual(message._sources_details.winfo_manager(), "pack")
+        message.set_sources([])
+        self.assertEqual(message._sources_host.winfo_manager(), "")
+
+    def test_source_links_open_in_the_system_browser(self):
+        from unittest.mock import patch
+        from gui.app import ChatMessage
+
+        with patch("webbrowser.open", return_value=True) as open_browser:
+            ChatMessage._open_external_source("https://docs.python.org/3/")
+
+        open_browser.assert_called_once_with("https://docs.python.org/3/", new=2)
+    def test_sphere_retains_static_art_when_animation_stops(self):
+        self.app._core.start()
+        self.app._core.set_state("tool")
+        self.app._core.stop()
+
+        self.assertFalse(self.app._core._running)
+        self.assertGreater(len(self.app._core.find_withtag("scene")), 0)
 
 
 if __name__ == "__main__":

@@ -46,6 +46,11 @@ from tools.system_tools import (
     RememberFactTool,
 )
 
+# Web tools
+from tools.weather_tool import WeatherTool
+from tools.web_reader import WebReaderTool
+from tools.web_search import WebSearchTool
+
 def register_all_tools():
     """Register all available tools in the global registry."""
     tools = [
@@ -86,6 +91,11 @@ def register_all_tools():
         ProcessTopTool(),
         ProcessCloseTool(),
         RememberFactTool(),
+
+        # Web operations
+        WeatherTool(),
+        WebReaderTool(),
+        WebSearchTool(),
     ]
     
     for tool in tools:
